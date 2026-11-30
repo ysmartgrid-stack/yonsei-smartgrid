@@ -77,7 +77,7 @@
   function researchOverview() {
     return `<div class="research-topics">${D.research.map(researchCard).join('')}</div><details class="research-topic-list additional-topics"><summary>More research topics</summary><ul lang="en">${D.researchTopics.map(t=>`<li>${e(t)}</li>`).join('')}</ul></details>`;
   }
-  function bibliography(p) {if(p.earlyAccessDate)return [p.journal,'Early Access',p.earlyAccessDate].join(' · ');return [p.conference??p.journal,p.volume?`Vol. ${p.volume}`:'',p.issue?`No. ${p.issue}`:'',p.pages,p.paperNumber,p.month?new Date(2000,p.month-1,1).toLocaleString('en',{month:'short'}):'',p.year].filter(Boolean).join(' · ');}
+  function bibliography(p) {return [p.conference??p.journal,p.earlyAccess?'Early Access':'',p.volume?`Vol. ${p.volume}`:'',p.issue?`No. ${p.issue}`:'',p.pages,p.paperNumber,p.month?new Date(2000,p.month-1,1).toLocaleString('en',{month:'short'}):'',p.year].filter(Boolean).join(' · ');}
   function scholarLink(p) {return p.scholarURL || 'https://scholar.google.com/scholar?q='+encodeURIComponent(p.name);}
   function publicationLink(p) {
     const record = mediaURL(p.recordURL);
