@@ -1761,11 +1761,31 @@ window.LAB_DATA = {
       "authors": "J Moon, H Yoon, S Suk, N Zhang, K Hur",
       "journal": "IEEE Transactions on Power Systems",
       "year": "2026",
-      "month": null,
+      "month": 11,
+      "volume": "41",
+      "issue": "6",
+      "citation": "J Moon, H Yoon, S Suk, N Zhang, K Hur, “Voltage-Sensitive DER-Aware Contingency Analysis and Reserve Sizing for Frequency Stability in Power Systems with High Inverter-Based Generation,” IEEE Transactions on Power Systems, vol. 41, no. 6, pp. 4096–4105, Nov. 2026. DOI: 10.1109/TPWRS.2026.3705983.",
+      "scholarURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&sortby=pubdate&citation_for_view=_RwnfWYAAAAJ:uJ-U7cs_P_0C",
+      "kind": "Journal Article",
+      "pages": "pp. 4096–4105",
+      "doi": "10.1109/TPWRS.2026.3705983",
+      "recordURL": "https://doi.org/10.1109/TPWRS.2026.3705983",
+      "recordLabel": "Publisher"
+    },
+    {
+      "id": "paper-a0b79299f9a3",
+      "name": "Risk-Aware Optimal Droop Gain Determination to Minimize Voltage Violation in AC/DC Hybrid Distribution Network",
+      "authors": "S. Lim, S. Jeong, K. Hur, and J.-O. Lee",
+      "journal": "IEEE Transactions on Smart Grid",
+      "year": "2026",
+      "month": 11,
       "volume": "",
       "issue": "",
-      "citation": "J Moon, H Yoon, S Suk, N Zhang, K Hur. “Voltage-Sensitive DER-Aware Contingency Analysis and Reserve Sizing for Frequency Stability in Power Systems with High Inverter-Based Generation.” IEEE Transactions on Power Systems, 2026.",
-      "scholarURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&sortby=pubdate&citation_for_view=_RwnfWYAAAAJ:uJ-U7cs_P_0C",
+      "earlyAccessDate": "Nov 27, 2026",
+      "citation": "S. Lim, S. Jeong, K. Hur, and J.-O. Lee, “Risk-Aware Optimal Droop Gain Determination to Minimize Voltage Violation in AC/DC Hybrid Distribution Network,” IEEE Transactions on Smart Grid, Early Access, Nov. 27, 2026. DOI: 10.1109/TSG.2026.3757997.",
+      "doi": "10.1109/TSG.2026.3757997",
+      "recordURL": "https://doi.org/10.1109/TSG.2026.3757997",
+      "recordLabel": "Publisher",
       "kind": "Journal Article"
     },
     {
@@ -1774,12 +1794,16 @@ window.LAB_DATA = {
       "authors": "MS Ko, S Kim, JK Kim, T Nam, H Zhu, K Hur",
       "journal": "Journal of Modern Power Systems and Clean Energy",
       "year": "2026",
-      "month": null,
-      "volume": "",
-      "issue": "",
-      "citation": "MS Ko, S Kim, JK Kim, T Nam, H Zhu, K Hur. “Structure-Inspired Parameter Estimation of Composite Load Model with Distributed Generation via Interdependency-Based Parameter Grouping.” Journal of Modern Power Systems and Clean Energy, 2026.",
+      "month": 9,
+      "volume": "14",
+      "issue": "5",
+      "citation": "MS Ko, S Kim, JK Kim, T Nam, H Zhu, K Hur, “Structure-Inspired Parameter Estimation of Composite Load Model with Distributed Generation via Interdependency-Based Parameter Grouping,” Journal of Modern Power Systems and Clean Energy, vol. 14, no. 5, pp. 1820–1832, Sep. 2026. DOI: 10.35833/MPCE.2025.000644.",
       "scholarURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&sortby=pubdate&citation_for_view=_RwnfWYAAAAJ:fEOibwPWpKIC",
-      "kind": "Journal Article"
+      "kind": "Journal Article",
+      "pages": "pp. 1820–1832",
+      "doi": "10.35833/MPCE.2025.000644",
+      "recordURL": "https://doi.org/10.35833/MPCE.2025.000644",
+      "recordLabel": "Publisher"
     },
     {
       "id": "paper-22e7029fe4ba",
@@ -2435,11 +2459,15 @@ window.LAB_DATA = {
       "authors": "S. E. Son, S. H. Lee, D. H. Choi, K. B. Song, J. D. Park, Y. H. Kwon, K. Hur, and J. W. Park",
       "journal": "IEEE Transactions on Power Systems",
       "year": "2014",
-      "month": 2,
+      "month": 1,
       "volume": "29",
-      "issue": "",
-      "citation": "S. E. Son, S. H. Lee, D. H. Choi, K. B. Song, J. D. Park, Y. H. Kwon, K. Hur, and J. W. Park, “Improvement of Composite Load Modeling Based on Parameter Sensitivity and Dependency Analyses, ” IEEE Transactions on Power Systems, vol. 29, Feb. 2014.",
-      "kind": "Journal Article"
+      "issue": "1",
+      "citation": "S. E. Son, S. H. Lee, D. H. Choi, K. B. Song, J. D. Park, Y. H. Kwon, K. Hur, and J. W. Park, “Improvement of Composite Load Modeling Based on Parameter Sensitivity and Dependency Analyses,” IEEE Transactions on Power Systems, vol. 29, no. 1, pp. 242–250, Jan. 2014. DOI: 10.1109/TPWRS.2013.2281455.",
+      "kind": "Journal Article",
+      "pages": "pp. 242–250",
+      "doi": "10.1109/TPWRS.2013.2281455",
+      "recordURL": "https://doi.org/10.1109/TPWRS.2013.2281455",
+      "recordLabel": "Publisher"
     },
     {
       "id": "paper-39ab0132a1b8",
@@ -2463,7 +2491,8 @@ window.LAB_DATA = {
       "volume": "23",
       "issue": "3",
       "citation": "J. W. Shim, Y. H. Cho, S. Kim, S. W. Min, and K. Hur, “Synergistic Control of SMES and Battery Energy Storage for Enabling Dispatchability of Renewable Energy Sources, ” IEEE Transactions on Applied Superconductivity, vol. 23, no. 3, Jun. 2013.",
-      "kind": "Journal Article"
+      "kind": "Journal Article",
+      "corrigendumURL": "https://doi.org/10.1109/TASC.2014.2349391"
     },
     {
       "id": "paper-0068211b91c6",
@@ -2473,9 +2502,13 @@ window.LAB_DATA = {
       "year": "2013",
       "month": 6,
       "volume": "23",
-      "issue": "",
-      "citation": "T. Nam, J. W. Shim, and K. Hur, “Design and Operation of Double SMES Coils for Variable Power System Through VSC-HVDC Connections, ” IEEE Transactions on Applied Superconductivity, vol. 23, Jun. 2013.",
-      "kind": "Journal Article"
+      "issue": "3",
+      "citation": "T. Nam, J. W. Shim, and K. Hur, “Design and Operation of Double SMES Coils for Variable Power System Through VSC-HVDC Connections,” IEEE Transactions on Applied Superconductivity, vol. 23, no. 3, Art. no. 5701004, Jun. 2013. DOI: 10.1109/TASC.2013.2240434.",
+      "kind": "Journal Article",
+      "paperNumber": "Art. no. 5701004",
+      "doi": "10.1109/TASC.2013.2240434",
+      "recordURL": "https://doi.org/10.1109/TASC.2013.2240434",
+      "recordLabel": "Publisher"
     },
     {
       "id": "paper-9d004d0c7941",
@@ -2547,9 +2580,13 @@ window.LAB_DATA = {
       "year": "2012",
       "month": 10,
       "volume": "27",
-      "issue": "",
-      "citation": "D. Min, J. Heo, K. Hur, and S. Santoso, “Setting Parameters of the Analytic Wavelet Transforms for Estimating Electric Power System Damping Parameters, ” IEEE Transactions on Power Delivery, vol. 27, Oct. 2012.",
-      "kind": "Journal Article"
+      "issue": "4",
+      "citation": "D. Min, J. Heo, K. Hur, and S. Santoso, “Setting Parameters of the Analytic Wavelet Transforms for Estimating Electric Power System Damping Parameters,” IEEE Transactions on Power Delivery, vol. 27, no. 4, pp. 2409–2411, Oct. 2012. DOI: 10.1109/TPWRD.2012.2202203.",
+      "kind": "Journal Article",
+      "pages": "pp. 2409–2411",
+      "doi": "10.1109/TPWRD.2012.2202203",
+      "recordURL": "https://doi.org/10.1109/TPWRD.2012.2202203",
+      "recordLabel": "Publisher"
     },
     {
       "id": "paper-ebb8518d30f5",
@@ -2572,9 +2609,13 @@ window.LAB_DATA = {
       "year": "2012",
       "month": 7,
       "volume": "27",
-      "issue": "",
-      "citation": "G. T. Son, H. J. Lee, T. S. Nam, Y. H. Chung, U. H. Lee, S. T. Baek, K. Hur, and J. W. Park, “Design and Control of a Modular Multilevel HVDC Converter With Redundant Power Modules for Noninterruptible Energy Transfer, ” IEEE Transactions on Power Delivery, vol. 27, Jul. 2012.",
-      "kind": "Journal Article"
+      "issue": "3",
+      "citation": "G. T. Son, H. J. Lee, T. S. Nam, Y. H. Chung, U. H. Lee, S. T. Baek, K. Hur, and J. W. Park, “Design and Control of a Modular Multilevel HVDC Converter With Redundant Power Modules for Noninterruptible Energy Transfer,” IEEE Transactions on Power Delivery, vol. 27, no. 3, pp. 1611–1619, Jul. 2012. DOI: 10.1109/TPWRD.2012.2190530.",
+      "kind": "Journal Article",
+      "pages": "pp. 1611–1619",
+      "doi": "10.1109/TPWRD.2012.2190530",
+      "recordURL": "https://doi.org/10.1109/TPWRD.2012.2190530",
+      "recordLabel": "Publisher"
     },
     {
       "id": "paper-dd77b3cec08c",
@@ -3572,11 +3613,12 @@ window.LAB_DATA = {
       "year": "2016",
       "month": 7,
       "pages": "pp. 1–6",
-      "recordURL": "https://www.proceedings.com/content/031/031972webtoc.pdf",
-      "recordLabel": "Proceedings",
+      "recordURL": "https://doi.org/10.1109/PESGM.2016.7741451",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/PESGM.2016.7741451",
       "id": "conference-3c5952d820ff",
       "kind": "Conference Paper",
-      "citation": "H. J. Lee, S. H. Kim, K. Hur, J. S. Choi, H. J. Oh, B. J. Lee, G. Jang, and J. H. Chow, “Integrating TCSC to Enhance Transmission Capability and Security: Feasibility Studies for Korean Electric Power System,” IEEE Power & Energy Society General Meeting (PESGM), 2016, pp. 1–6."
+      "citation": "H. J. Lee, S. H. Kim, K. Hur, J. S. Choi, H. J. Oh, B. J. Lee, G. Jang, and J. H. Chow, “Integrating TCSC to Enhance Transmission Capability and Security: Feasibility Studies for Korean Electric Power System,” IEEE Power & Energy Society General Meeting (PESGM), 2016, pp. 1–6. DOI: 10.1109/PESGM.2016.7741451."
     },
     {
       "name": "Decentralized Operation of Multiple Energy Storage Systems: SOC Management for Frequency Regulation",
@@ -3845,11 +3887,12 @@ window.LAB_DATA = {
       "year": "2012",
       "month": 7,
       "pages": "pp. 1–7",
-      "recordURL": "https://www.proceedings.com/content/016/016198webtoc.pdf",
-      "recordLabel": "Proceedings",
+      "recordURL": "https://doi.org/10.1109/PESGM.2012.6345254",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/PESGM.2012.6345254",
       "id": "conference-e6cb66776f46",
       "kind": "Conference Paper",
-      "citation": "S. Kihwele, D. Min, H. J. Kim, and K. Hur, “Modeling and Analysis of Bipolar HVDC Interlink for Tanzania Power Grid,” IEEE Power & Energy Society General Meeting (PESGM), 2012, pp. 1–7."
+      "citation": "S. Kihwele, D. Min, H. J. Kim, and K. Hur, “Modeling and Analysis of Bipolar HVDC Interlink for Tanzania Power Grid,” IEEE Power & Energy Society General Meeting (PESGM), 2012, pp. 1–7. DOI: 10.1109/PESGM.2012.6345254."
     },
     {
       "name": "Measurement-based Load Modeling for Electric Power Systems: A Comparison Study of Methods for Estimating ZIP Parameters of the Model",

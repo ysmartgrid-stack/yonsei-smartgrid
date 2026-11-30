@@ -77,7 +77,7 @@
   function researchOverview() {
     return `<div class="research-topics">${D.research.map(researchCard).join('')}</div><details class="research-topic-list additional-topics"><summary>More research topics</summary><ul lang="en">${D.researchTopics.map(t=>`<li>${e(t)}</li>`).join('')}</ul></details>`;
   }
-  function bibliography(p) {return [p.conference??p.journal,p.volume?`Vol. ${p.volume}`:'',p.issue?`No. ${p.issue}`:'',p.pages,p.paperNumber,p.month?new Date(2000,p.month-1,1).toLocaleString('en',{month:'short'}):'',p.year].filter(Boolean).join(' · ');}
+  function bibliography(p) {if(p.earlyAccessDate)return [p.journal,'Early Access',p.earlyAccessDate].join(' · ');return [p.conference??p.journal,p.volume?`Vol. ${p.volume}`:'',p.issue?`No. ${p.issue}`:'',p.pages,p.paperNumber,p.month?new Date(2000,p.month-1,1).toLocaleString('en',{month:'short'}):'',p.year].filter(Boolean).join(' · ');}
   function scholarLink(p) {return p.scholarURL || 'https://scholar.google.com/scholar?q='+encodeURIComponent(p.name);}
   function publicationLink(p) {
     const record = mediaURL(p.recordURL);
@@ -150,8 +150,9 @@
     const isConference=p.kind==='Conference Paper';
     const parent=isConference?{name:'Publications',href:'#/publications?type=conference'}:{name:'Publications',href:'#/publications'};
     const link=publicationLink(p);
+    const corrigendum=mediaURL(p.corrigendumURL);
     const authors=p.authors?`<dt>Authors</dt><dd>${e(p.authors)}</dd>`:'';
-    return `${pageHeading(p.name,isConference?'CONFERENCE PAPER':'JOURNAL ARTICLE','',{long:true,parent})}<section class="content-section"><div class="container article-width"><dl class="paper-metadata">${authors}<dt>${isConference?'Conference':'Publication'}</dt><dd>${e(bibliography(p))}</dd></dl><div class="detail-section"><h2>Citation</h2><p class="citation-text" lang="${langFor(p.citation)}">${e(p.citation)}</p></div><div class="detail-action-row"><a class="button" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)} ${icon('external')}</a><button class="button secondary" data-copy-citation="${e(p.id)}">Copy Citation ${icon('layers')}</button></div><div class="article-back">${textLink(parent.href,isConference?'Back to Conference Papers':'Back to Publications')}</div></div></section>`;
+    return `${pageHeading(p.name,isConference?'CONFERENCE PAPER':'JOURNAL ARTICLE','',{long:true,parent})}<section class="content-section"><div class="container article-width"><dl class="paper-metadata">${authors}<dt>${isConference?'Conference':'Publication'}</dt><dd>${e(bibliography(p))}</dd></dl><div class="detail-section"><h2>Citation</h2><p class="citation-text" lang="${langFor(p.citation)}">${e(p.citation)}</p></div><div class="detail-action-row"><a class="button" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)} ${icon('external')}</a><button class="button secondary" data-copy-citation="${e(p.id)}">Copy Citation ${icon('layers')}</button></div>${corrigendum?`<p><a class="inline-link" href="${e(corrigendum)}" target="_blank" rel="noopener noreferrer">Corrigendum ${icon('external')}</a></p>`:''}<div class="article-back">${textLink(parent.href,isConference?'Back to Conference Papers':'Back to Publications')}</div></div></section>`;
   }
   function professorLinks(p) {
     return '<div class="professor-links">'+[['CV',p.cv],['Google Scholar',p.scholar]].filter(([,url])=>mediaURL(url)).map(([label,url])=>`<a class="inline-link" href="${e(mediaURL(url))}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')+'</div>';
