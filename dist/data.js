@@ -127,20 +127,28 @@ window.LAB_DATA = {
   ],
   "projects": [
     {
-      "name": "Development of a Grid-Forming Hybrid Inverter for PV and Energy Storage to Overcome Renewable Generation Limitations",
-      "sponsor": "Ministry of SMEs and Startups"
+      "name": "Oscillation Mode Analysis and Center-of-Inertia Estimation Using Measurements from Multiple XMUs",
+      "sponsor": "Korea Power Exchange (KPX)"
     },
     {
-      "name": "Center for Resilient Autonomous Power Grids",
+      "name": "AI-Based Real-Time Power System State Analysis and Automated HVDC Control",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Database Development for EMT-Based Power System Analysis",
+      "sponsor": "Korea Grid Forming"
+    },
+    {
+      "name": "AI·SW HVDC Integrated Power System Innovation Research Center",
+      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
+    },
+    {
+      "name": "An Integrated Physics-Informed AI Platform for Autonomous Sensing, Analysis, and Control of AI-EDGE Power Grids",
       "sponsor": "National Research Foundation of Korea"
     },
     {
-      "name": "Development of Fast EMT Simulation, Analysis, and Computing Technologies for Accurate Analysis of Large-Scale Inverter-Based Power Systems",
-      "sponsor": "Korea Electric Power Corporation (KEPCO)"
-    },
-    {
-      "name": "Development of Power System Stabilization Control Algorithms and Automated Analysis Software",
-      "sponsor": "Hyosung"
+      "name": "Interdisciplinary Engineering Talent Development for Emerging Low-Carbon and Energy Industries",
+      "sponsor": "Korea Institute for Advancement of Technology (KIAT)"
     },
     {
       "name": "Development of Power Grid Criteria for Changing Power System Conditions",
@@ -151,77 +159,189 @@ window.LAB_DATA = {
       "sponsor": "Up-tec"
     },
     {
-      "name": "Oscillation Mode Analysis and Center-of-Inertia Estimation Using Measurements from Multiple XMUs",
-      "sponsor": "Korea Power Exchange (KPX)"
+      "name": "Development of a Hardware-in-the-Loop Simulation Environment Using a Real-Time Simulator",
+      "sponsor": "Korea Grid Forming"
     },
     {
-      "name": "An Integrated Physics-Informed AI Platform for Autonomous Sensing, Analysis, and Control of AI-EDGE Power Grids",
+      "name": "Development of Power System Stabilization Control Algorithms and Automated Analysis Software",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Graduate School Support for Advanced Industries: Batteries",
+      "sponsor": "Korea Institute for Advancement of Technology (KIAT)"
+    },
+    {
+      "name": "Graduate Research and Education Group for Future Talent in Global Convergence Technologies",
+      "sponsor": "National Research Foundation of Korea (NRF)"
+    },
+    {
+      "name": "Development of Fast EMT Simulation, Analysis, and Computing Technologies for Accurate Analysis of Large-Scale Inverter-Based Power Systems",
+      "sponsor": "Korea Electric Power Corporation (KEPCO)"
+    },
+    {
+      "name": "Center for Resilient Autonomous Power Grids",
       "sponsor": "National Research Foundation of Korea"
     }
   ],
   "completedProjects": [
     {
-      "name": "Supply–Demand Balancing and Stabilization Technologies for Nearly Zero Carbon (nZC) Power Grids",
-      "sponsor": "National Research Foundation of Korea"
+      "name": "Technical Advisory Services for a Power Orchestration Software Company",
+      "sponsor": "SVIC No. 69 New Technology Investment Fund"
     },
     {
-      "name": "Korea–US International Industry–University Research Center: Joint Research Center for Key Technologies for Future Power Grids",
-      "sponsor": "National Research Foundation of Korea"
+      "name": "Review and Guidelines for Performance Evaluation of GW-Scale HVDC Systems",
+      "sponsor": "Hyosung"
     },
     {
-      "name": "Conceptual Design and Technical Feasibility Assessment of a Korean Net-Zero Power Grid",
-      "sponsor": "KEPCO / Korea Electrical Engineering & Science Research Institute"
+      "name": "Development of a Power System Oscillation Monitoring and Response Framework",
+      "sponsor": "Korea Power Exchange (KPX)"
     },
     {
-      "name": "Optimal Operating Strategies for Embedded HVDC and Interaction Analysis Using Replica Controllers",
-      "sponsor": "KEPCO Research Institute"
+      "name": "Tool Development for Assessing the Grid Impact of Renewable Generation V–Q Control",
+      "sponsor": "Korea Electric Power Corporation (KEPCO)"
     },
     {
-      "name": "Analysis of Potential Instability in the Jeju Power System, HVDC Modeling, and Coordinated Control Strategies",
-      "sponsor": "KEPCO Research Institute"
+      "name": "Trends in HVDC Grid Codes, Performance Verification Procedures, and Evaluation Criteria (IEEE 2800-2022 and P2800.2)",
+      "sponsor": "Hyosung"
     },
     {
-      "name": "Maximizing the Value of Central and Distributed Energy Resources to Accommodate Increasing Variability and Uncertainty of the Future Power Grid",
-      "sponsor": "USYD-YU Joint International Research Program"
+      "name": "Technical Advisory Services for a Grid Solutions Company",
+      "sponsor": "Samsung Venture Investment Corporation"
     },
     {
-      "name": "Phasor-Domain and EMT Modeling and Comparative Assessment of Inverter-Based Resources",
-      "sponsor": "Korea Electrotechnology Research Institute (KERI)"
+      "name": "Review of the Development of UNIFI Grid-Forming Performance Specifications",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Technical Advisory Services on Grid Impact Assessment Methods for Increased Renewable Generation",
+      "sponsor": "Korea Power Exchange (KPX)"
+    },
+    {
+      "name": "Trends in Grid-Forming Technologies Using Supercapacitors",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Performance Criteria and Applications of Grid-Forming Converters",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "ASAN UniverCT Program for Climate Technology Entrepreneurs",
+      "sponsor": "Asan Nanum Foundation"
+    },
+    {
+      "name": "Korea–China Joint Workshop on Renewable-Integrated Power Systems for Carbon Neutrality",
+      "sponsor": "National Research Foundation of Korea (NRF)"
+    },
+    {
+      "name": "Advanced EMT Modeling and Simulation of Power Grids",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Preliminary Feasibility Study of Power Supply and Grid Configuration for Hanam Gyosan",
+      "sponsor": "Ministry of Land, Infrastructure and Transport / Korea Land & Housing Corporation (LH)"
+    },
+    {
+      "name": "Research Trends in Grid Dynamics with Increasing Inverter-Based Resources",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Revision of Operating Reserve Criteria and Development of New Reserve Resources for Higher Renewable Penetration",
+      "sponsor": "Korea Power Exchange (KPX)"
+    },
+    {
+      "name": "Grid Robustness Analysis and EMT Simulation of Power Restoration Scenarios",
+      "sponsor": "Korea Grid Forming"
+    },
+    {
+      "name": "Power Quality Forecasting Algorithms and Stabilization Technologies for Distribution Systems",
+      "sponsor": "Hyundai Electric"
+    },
+    {
+      "name": "Grid-Forming Technology Roadmap for Smart Distribution Equipment",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Development of a Grid-Forming Hybrid Inverter for PV and Energy Storage to Overcome Renewable Generation Limitations",
+      "sponsor": "Korea Technology and Information Promotion Agency for SMEs (TIPA)"
     },
     {
       "name": "DC Grid Energy Innovation Research Center",
       "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
     },
     {
+      "name": "Phasor-Domain and EMT Modeling and Comparative Assessment of Inverter-Based Resources",
+      "sponsor": "Korea Electrotechnology Research Institute (KERI)"
+    },
+    {
       "name": "DC System Fault Analysis and Protection Technology Development",
       "sponsor": "Samsung Electronics"
     },
     {
-      "name": "Advanced Training Track in Core Technologies for AC/DC Hybrid Transmission Grids",
-      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
+      "name": "Feasibility Assessment and Sizing of an EMT Simulation System",
+      "sponsor": "Korea Electric Power Corporation (KEPCO)"
     },
     {
-      "name": "Development of Performance Evaluation Technologies for MMC-Based VSC-HVDC",
+      "name": "Supply–Demand Balancing and Stabilization Technologies for Nearly Zero Carbon (nZC) Power Grids",
+      "sponsor": "National Research Foundation of Korea"
+    },
+    {
+      "name": "Analysis of Potential Instability in the Jeju Power System, HVDC Modeling, and Coordinated Control Strategies",
       "sponsor": "KEPCO Research Institute"
     },
     {
-      "name": "Optimal Use of Transmission Networks and Grid Services Using DC Power Equipment",
+      "name": "Conceptual Design and Technical Feasibility Assessment of a Korean Net-Zero Power Grid",
       "sponsor": "KEPCO / Korea Electrical Engineering & Science Research Institute"
+    },
+    {
+      "name": "Y-BASE Graduate Research and Education Group for Intelligent Information Technologies",
+      "sponsor": "National Research Foundation of Korea (NRF)"
+    },
+    {
+      "name": "Curriculum Planning for Electrical and Electronic Engineering",
+      "sponsor": "Yonsei University"
+    },
+    {
+      "name": "Development of Current Distortion Mitigation Techniques for High- and Low-Voltage Equipment",
+      "sponsor": "YNP"
+    },
+    {
+      "name": "Development of Next-Generation Power Grid Design Technologies for the Fourth Industrial Revolution",
+      "sponsor": "Korea Electric Power Corporation (KEPCO)"
+    },
+    {
+      "name": "Power System Configuration and Real-Time Simulation Tests to Validate MMC-Based VSC-HVDC Control Algorithms",
+      "sponsor": "Hyowon Power Tech"
+    },
+    {
+      "name": "Technical Advisory Services on Electric Power Technologies",
+      "sponsor": "남천유한회사"
+    },
+    {
+      "name": "Converter Modeling, Communications, and Grid Impact Assessment for MVDC Hardware-in-the-Loop Simulation",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Case Studies and Root Cause Analysis of Grid Harmonic Stability Issues with Increasing Power Electronic Controllers",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Development of Harmonic and Sub-Synchronous Torsional Interaction (SSTI) Analysis Techniques for HVDC Systems",
+      "sponsor": "Hyosung"
     },
     {
       "name": "Global Talent Development in Renewable Energy Grid Integration for the Renewable Energy 3020 Plan",
       "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
     },
     {
-      "name": "HVDC Grid Design and Control Technologies to Improve AC/DC Power System Stability and Flexibility",
-      "sponsor": "National Research Foundation of Korea"
+      "name": "PMU-Based Dynamic State Estimation for Future Power Systems (GRAPES-Korea)",
+      "sponsor": "Korea Electrotechnology Research Institute (KERI)"
     },
     {
-      "name": "Power System Stabilization Technologies to Increase Renewable Distributed Generation Hosting Capacity",
+      "name": "Participation in the GRAPES-Korea Center",
       "sponsor": "Doosan Heavy Industries & Construction"
     },
     {
-      "name": "Development of Harmonic and Sub-Synchronous Torsional Interaction (SSTI) Analysis Techniques for HVDC Systems",
+      "name": "Validation of Dynamic Models for Converter-Based Transmission Equipment to Improve Power System Stability Studies",
       "sponsor": "Hyosung"
     },
     {
@@ -229,7 +349,47 @@ window.LAB_DATA = {
       "sponsor": "Hyosung"
     },
     {
-      "name": "Power System Situational Awareness Applications Using Synchronized Phasor Measurements",
+      "name": "Changes and Trends in Grid Connection Requirements for Power Electronic Equipment",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Measurement-Based Dynamic Arc Furnace Modeling and Parameter Selection",
+      "sponsor": "LS Industrial Systems"
+    },
+    {
+      "name": "MMC Submodule Redundancy and Operating Flexibility Considering Energy Storage Capability",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Development of an MMC-Based Active Power Filter",
+      "sponsor": "Powernix Co. Ltd"
+    },
+    {
+      "name": "Development of a High-Power Laser Module for Simultaneous Triggering of Multi-Level Light-Triggered Thyristors",
+      "sponsor": "Small and Medium Business Administration / YNP"
+    },
+    {
+      "name": "Optimal Use of Transmission Networks and Grid Services Using DC Power Equipment",
+      "sponsor": "KEPCO / Korea Electrical Engineering & Science Research Institute"
+    },
+    {
+      "name": "Advanced Training Track in Core Technologies for AC/DC Hybrid Transmission Grids",
+      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
+    },
+    {
+      "name": "Support Program for Universities Leading Intellectual Property Education",
+      "sponsor": "Korean Intellectual Property Office (KIPO)"
+    },
+    {
+      "name": "VSC-HVDC System Engineering and Subsynchronous Torsional Interaction During Grid Integration",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Modular Multilevel Converter Design and Power Quality",
+      "sponsor": "Powernix Co. Ltd"
+    },
+    {
+      "name": "Integrated Analysis and Mitigation of Emerging Power Quality and Stability Phenomena from Increased Converter-Based Transmission and Renewable Generation",
       "sponsor": "KEPCO Research Institute"
     },
     {
@@ -237,7 +397,163 @@ window.LAB_DATA = {
       "sponsor": "KEPCO Research Institute"
     },
     {
-      "name": "Measurement-Based Dynamic Arc Furnace Modeling and Parameter Selection",
+      "name": "Grid Assessment Criteria for Renewables and Policy Directions for Reinforcing Shared Networks",
+      "sponsor": "Funding organization unspecified"
+    },
+    {
+      "name": "HVDC Grid Design and Control Technologies to Improve AC/DC Power System Stability and Flexibility",
+      "sponsor": "National Research Foundation of Korea"
+    },
+    {
+      "name": "Technical Advisory Services on DC Transmission Protection",
+      "sponsor": "Hyosung"
+    },
+    {
+      "name": "Maximizing the Value of Central and Distributed Energy Resources to Accommodate Increasing Variability and Uncertainty of the Future Power Grid",
+      "sponsor": "USYD-YU Joint International Research Program"
+    },
+    {
+      "name": "Planning Study on Testing and Commissioning Methods for Commercial VSC-HVDC Technology",
+      "sponsor": "Korea Electrotechnology Research Institute (KERI)"
+    },
+    {
+      "name": "HVDC Converter Topologies for Limiting DC Fault Current and DC Grid Protection and Control",
+      "sponsor": "Yonsei University"
+    },
+    {
+      "name": "Development of a Low-Loss MMC-Based Active Filter for Power Plant Auxiliary Systems (7.2–11 kV)",
+      "sponsor": "Powernix Co. Ltd"
+    },
+    {
+      "name": "Coordinated Protection Methods for MMC-HVDC",
+      "sponsor": "Yonsei University"
+    },
+    {
+      "name": "Summer Research Program for Graduate Students from the United States",
+      "sponsor": "National Research Foundation of Korea (NRF)"
+    },
+    {
+      "name": "Development of Low-Loss DC Fault Current Interruption Devices and DC Grid Protection and Control Technologies",
+      "sponsor": "Yonsei University / Hyosung"
+    },
+    {
+      "name": "PMU-Based Interconnection and Optimal Operation of Multiple Microgrids",
+      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
+    },
+    {
+      "name": "Industry Advisory Services on Energy Storage Systems",
+      "sponsor": "OCI"
+    },
+    {
+      "name": "Development of Operating Modes and Control Methods for VSC-HVDC",
+      "sponsor": "LS Industrial Systems"
+    },
+    {
+      "name": "BEST Information Technology Research and Education Group",
+      "sponsor": "National Research Foundation of Korea (NRF)"
+    },
+    {
+      "name": "Closed-Loop Switch Performance for Persistent-Current Operation of Superconducting Electromagnets",
+      "sponsor": "Korea Railroad Research Institute"
+    },
+    {
+      "name": "Development of PMU-Based Small-Signal Stability Analysis and Protection Techniques",
+      "sponsor": "KERI"
+    },
+    {
+      "name": "Power System Design and Control Technologies for Grid-Adaptive Offshore Wind Farms",
+      "sponsor": "KEPCO"
+    },
+    {
+      "name": "Grid Planning Technologies for Adaptable Electrical Networks: Dynamic Load Modeling and System Controls",
+      "sponsor": "NRF"
+    },
+    {
+      "name": "Technology Research Group for Shared Growth",
+      "sponsor": "대중소기업협력재단"
+    },
+    {
+      "name": "Measurement-Based Dynamic Load Models for More Accurate Power System Analysis",
+      "sponsor": "KEPCO"
+    },
+    {
+      "name": "Power Quality Analysis for Generation, Transmission, and Distribution Systems",
+      "sponsor": "Powernix Co. Ltd"
+    },
+    {
+      "name": "Evaluation of Network Equipment and Operating Systems for Smart Grid Deployment",
+      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP) / Ministry of Knowledge Economy"
+    },
+    {
+      "name": "Development of a 6.6 kV Single-Phase Smart Superconducting Fault Current Controller",
+      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
+    },
+    {
+      "name": "Development of Temperature-Sensing, Pain-Free Earphones",
+      "sponsor": "대학산업기술지원단"
+    },
+    {
+      "name": "Next-Generation Grid Operation Methods for Stable, High-Quality, and Efficient Smart Grids",
+      "sponsor": "NRF"
+    },
+    {
+      "name": "Hybrid Energy Storage System Grid Connection Interface & Control",
+      "sponsor": "KERI"
+    },
+    {
+      "name": "Development of Consumer Energy Management Services Using Network Information Sensors and Smart Grids",
+      "sponsor": "Korea Advanced Institute of Science and Technology (KAIST)"
+    },
+    {
+      "name": "Advanced Training Track in Next-Generation Supergrid Research",
+      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
+    },
+    {
+      "name": "Dynamic Interactions Among Shunt Type FACTS Devices",
+      "sponsor": "EPRI"
+    },
+    {
+      "name": "IT Technology Leadership Talent Development Program",
+      "sponsor": "National IT Industry Promotion Agency (NIPA) / Yonsei University"
+    },
+    {
+      "name": "Development of VSC-HVDC Topologies and Switching and Control Techniques",
+      "sponsor": "LS Industrial Systems"
+    },
+    {
+      "name": "Research Center for Grid Applications of Advanced Power Apparatus",
+      "sponsor": "한국에너지자원기술기획평가원 / Yonsei University"
+    },
+    {
+      "name": "Commercialization Technologies for a 154 kV Superconducting Fault Current Limiter Using Coated Conductors",
+      "sponsor": "Korea Science and Engineering Foundation (KOSEF)"
+    },
+    {
+      "name": "Grid Integration of Large-Scale Offshore Wind: Impacts on Grid Stability and Power Quality and Mitigation Measures",
+      "sponsor": "Yonsei University Industry–Academic Cooperation Foundation"
+    },
+    {
+      "name": "Teaching Methods and Materials for Training the Next Generation of Power and Energy Engineers",
+      "sponsor": "Yonsei University"
+    },
+    {
+      "name": "Korea–US International Industry–University Research Center: Joint Research Center for Key Technologies for Future Power Grids",
+      "sponsor": "National Research Foundation of Korea"
+    },
+    {
+      "name": "Optimal Operating Strategies for Embedded HVDC and Interaction Analysis Using Replica Controllers",
+      "sponsor": "KEPCO Research Institute"
+    },
+    {
+      "name": "Development of Performance Evaluation Technologies for MMC-Based VSC-HVDC",
+      "sponsor": "KEPCO Research Institute"
+    },
+    {
+      "name": "Power System Stabilization Technologies to Increase Renewable Distributed Generation Hosting Capacity",
+      "sponsor": "Doosan Heavy Industries & Construction"
+    },
+    {
+      "name": "Power System Situational Awareness Applications Using Synchronized Phasor Measurements",
       "sponsor": "KEPCO Research Institute"
     },
     {
@@ -245,36 +561,12 @@ window.LAB_DATA = {
       "sponsor": "Korea Electric Power Corporation (KEPCO)"
     },
     {
-      "name": "Development of a High-Power Laser Module for Simultaneous Triggering of Multi-Level Light-Triggered Thyristors",
-      "sponsor": "Small and Medium Business Administration / YNP"
-    },
-    {
       "name": "Feasibility Analysis of FACTS Applications in the Yeongnam Region",
       "sponsor": "KEPCO"
     },
     {
-      "name": "Integrated Analysis and Mitigation of Emerging Power Quality and Stability Phenomena from Increased Converter-Based Transmission and Renewable Generation",
-      "sponsor": "KEPCO Research Institute"
-    },
-    {
-      "name": "Development of Low-Loss DC Fault Current Interruption Devices and DC Grid Protection and Control Technologies",
-      "sponsor": "Yonsei University / Hyosung"
-    },
-    {
       "name": "National Power Grid Security and Wide-Area Blackout Prevention: Transmission Planning and Operating Criteria",
       "sponsor": "Korean Institute of Electrical Engineers (KIEE)"
-    },
-    {
-      "name": "Development of a Low-Loss MMC-Based Active Filter for Power Plant Auxiliary Systems (7.2–11 kV)",
-      "sponsor": "Powernix Co. Ltd"
-    },
-    {
-      "name": "Power Quality Analysis for Generation, Transmission, and Distribution Systems",
-      "sponsor": "Powernix Co. Ltd"
-    },
-    {
-      "name": "Power System Design and Control Technologies for Grid-Adaptive Offshore Wind Farms",
-      "sponsor": "KEPCO"
     },
     {
       "name": "Reliability Enhancement and Optimal Energy Management for Wind Farms",
@@ -285,60 +577,12 @@ window.LAB_DATA = {
       "sponsor": "KEPCO"
     },
     {
-      "name": "Development of PMU-Based Small-Signal Stability Analysis and Protection Techniques",
-      "sponsor": "KERI"
-    },
-    {
-      "name": "Advanced Training Track in Next-Generation Supergrid Research",
-      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
-    },
-    {
-      "name": "Next-Generation Grid Operation Methods for Stable, High-Quality, and Efficient Smart Grids",
-      "sponsor": "NRF"
-    },
-    {
-      "name": "Grid Planning Technologies for Adaptable Electrical Networks: Dynamic Load Modeling and System Controls",
-      "sponsor": "NRF"
-    },
-    {
-      "name": "Hybrid Energy Storage System Grid Connection Interface & Control",
-      "sponsor": "KERI"
-    },
-    {
-      "name": "Dynamic Interactions Among Shunt Type FACTS Devices",
-      "sponsor": "EPRI"
-    },
-    {
-      "name": "Development of Consumer Energy Management Services Using Network Information Sensors and Smart Grids",
-      "sponsor": "Korea Advanced Institute of Science and Technology (KAIST)"
-    },
-    {
       "name": "Preliminary Feasibility Study of Korea–China Power System Interconnection",
       "sponsor": "KEPCO"
     },
     {
       "name": "Alternative Technologies for High-Capacity Long-Distance Power Transmission",
       "sponsor": "KEPCO"
-    },
-    {
-      "name": "Measurement-Based Dynamic Load Models for More Accurate Power System Analysis",
-      "sponsor": "KEPCO"
-    },
-    {
-      "name": "Evaluation of Network Equipment and Operating Systems for Smart Grid Deployment",
-      "sponsor": "TS System"
-    },
-    {
-      "name": "Development of a 6.6 kV Single-Phase Smart Superconducting Fault Current Controller",
-      "sponsor": "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
-    },
-    {
-      "name": "Industry Advisory Services on Energy Storage Systems",
-      "sponsor": "OCI"
-    },
-    {
-      "name": "Development of Operating Modes and Control Methods for VSC-HVDC",
-      "sponsor": "LS Industrial Systems"
     }
   ],
   "collaborators": [
@@ -1692,6 +1936,19 @@ window.LAB_DATA = {
       "kind": "Journal Article"
     },
     {
+      "id": "paper-ff5843f098a9",
+      "name": "Reserve replacement from governor to energy storage system on conventional generator for operating-cost reduction",
+      "authors": "W. Shin, C. Lee, I. Y. Chung, J. Lim, J. Youn, Y. Rhie, K. Hur, and J. W. Shim",
+      "journal": "Applied Energy",
+      "year": "2022",
+      "month": 10,
+      "volume": "324",
+      "issue": "",
+      "citation": "W. Shin, C. Lee, I. Y. Chung, J. Lim, J. Youn, Y. Rhie, K. Hur, and J. W. Shim, “Reserve replacement from governor to energy storage system on conventional generator for operating-cost reduction,” Applied Energy, vol. 324, Art. no. 119697, 2022. DOI: 10.1016/j.apenergy.2022.119697.",
+      "scholarURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&citation_for_view=_RwnfWYAAAAJ:N5tVd3kTz84C",
+      "kind": "Journal Article"
+    },
+    {
       "id": "paper-46c8687c2d57",
       "name": "Feedforward Error Learning Deep Neural Networks for Multivariate Deterministic Power Forecasting",
       "authors": "M. S. Ko, K. Lee, and K. Hur",
@@ -2112,6 +2369,19 @@ window.LAB_DATA = {
       "kind": "Journal Article"
     },
     {
+      "id": "paper-c322e03b68b0",
+      "name": "Reference compensation method for enabling dispatchability of the wind power generation using battery energy storage system",
+      "authors": "Y. Cho, E. A. Al-Ammar, and K. Hur",
+      "journal": "Journal of International Council on Electrical Engineering",
+      "year": "2016",
+      "month": 1,
+      "volume": "6",
+      "issue": "1",
+      "citation": "Y. Cho, E. A. Al-Ammar, and K. Hur, “Reference compensation method for enabling dispatchability of the wind power generation using battery energy storage system,” Journal of International Council on Electrical Engineering, vol. 6, no. 1, pp. 1–7, 2016. DOI: 10.1080/22348972.2015.1106081.",
+      "scholarURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&citation_for_view=_RwnfWYAAAAJ:SeFeTyx0c_EC",
+      "kind": "Journal Article"
+    },
+    {
       "id": "paper-83bd5f8dcb71",
       "name": "Stepwise Inertial Control of a Doubly-Fed Induction Generator to Prevent a Second Frequency Dip",
       "authors": "M. Kang, J. Lee, K. Hur, S. H. Park, Y. Choy, and Y. C. Kang",
@@ -2220,6 +2490,32 @@ window.LAB_DATA = {
       "kind": "Journal Article"
     },
     {
+      "id": "paper-09f517c67a4a",
+      "name": "Assessment of Improved Power Quality Due to Fault Current Limiting HTS Cable",
+      "authors": "H. J. Kim, J. W. Shim, K. Sim, and K. Hur",
+      "journal": "IEEE Transactions on Applied Superconductivity",
+      "year": "2013",
+      "month": 6,
+      "volume": "23",
+      "issue": "3",
+      "citation": "H. J. Kim, J. W. Shim, K. Sim, and K. Hur, “Assessment of Improved Power Quality Due to Fault Current Limiting HTS Cable,” IEEE Transactions on Applied Superconductivity, vol. 23, no. 3, Art. no. 5602104, 2013. DOI: 10.1109/TASC.2012.2235500.",
+      "scholarURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&citation_for_view=_RwnfWYAAAAJ:e5wmG9Sq2KIC",
+      "kind": "Journal Article"
+    },
+    {
+      "id": "paper-ed7d8af8cf90",
+      "name": "Energy Harvesting Technique by Using Novel Voltage Multiplier Circuits and Passive Devices",
+      "authors": "H. Jabbar, S. Lee, K. Hur, and T. Jeong",
+      "journal": "IEICE Transactions on Electronics",
+      "year": "2013",
+      "month": 5,
+      "volume": "E96-C",
+      "issue": "5",
+      "citation": "H. Jabbar, S. Lee, K. Hur, and T. Jeong, “Energy Harvesting Technique by Using Novel Voltage Multiplier Circuits and Passive Devices,” IEICE Transactions on Electronics, vol. E96-C, no. 5, pp. 726–729, 2013. DOI: 10.1587/transele.E96.C.726.",
+      "scholarURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&citation_for_view=_RwnfWYAAAAJ:isC4tDSrTZIC",
+      "kind": "Journal Article"
+    },
+    {
       "id": "paper-f7bbe9052a63",
       "name": "Load Forecast Model Switching Scheme for Improved Robustness to Changes in Building Energy Consumption Patterns",
       "authors": "J. Yoo and K. Hur",
@@ -2253,6 +2549,19 @@ window.LAB_DATA = {
       "volume": "27",
       "issue": "",
       "citation": "D. Min, J. Heo, K. Hur, and S. Santoso, “Setting Parameters of the Analytic Wavelet Transforms for Estimating Electric Power System Damping Parameters, ” IEEE Transactions on Power Delivery, vol. 27, Oct. 2012.",
+      "kind": "Journal Article"
+    },
+    {
+      "id": "paper-ebb8518d30f5",
+      "name": "Signal Processing Techniques for Estimating Power System Modal Parameters",
+      "authors": "D. Min, J. Heo, J. Yoo, and K. Hur",
+      "journal": "Journal of Circuits, Systems, and Computers",
+      "year": "2012",
+      "month": 10,
+      "volume": "21",
+      "issue": "6",
+      "citation": "D. Min, J. Heo, J. Yoo, and K. Hur, “Signal Processing Techniques for Estimating Power System Modal Parameters,” Journal of Circuits, Systems, and Computers, vol. 21, no. 6, Art. no. 1240019, 2012. DOI: 10.1142/S0218126612400191.",
+      "scholarURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&citation_for_view=_RwnfWYAAAAJ:mB3voiENLucC",
       "kind": "Journal Article"
     },
     {
@@ -2871,6 +3180,822 @@ window.LAB_DATA = {
     }
   ],
   "projectsSource": {
-    "checked": "2026-10-28"
-  }
+    "checked": "2026-11-30"
+  },
+  "conferencePapers": [
+    {
+      "name": "Onboard DC Power System Commissioning of a Commercial Electric Propulsion Ship",
+      "authors": "S. Kim, J. Yun, W. Park, K. Hur, G. De Carne, and S.-K. Sul",
+      "conference": "IEEE Energy Conversion Congress & Expo Europe (ECCE Europe)",
+      "year": "2026",
+      "month": 9,
+      "pages": "pp. 1–5",
+      "doi": "10.1109/ECCEEurope67962.2026.11737807",
+      "recordURL": "https://doi.org/10.1109/ECCEEurope67962.2026.11737807",
+      "recordLabel": "Publisher",
+      "id": "conference-40b197742e84",
+      "kind": "Conference Paper",
+      "citation": "S. Kim, J. Yun, W. Park, K. Hur, G. De Carne, and S.-K. Sul, “Onboard DC Power System Commissioning of a Commercial Electric Propulsion Ship,” IEEE Energy Conversion Congress & Expo Europe (ECCE Europe), 2026, pp. 1–5. DOI: 10.1109/ECCEEurope67962.2026.11737807."
+    },
+    {
+      "name": "From ±120 kV BTB HVDC Experience to the Design of a ±525 kV 2 GW GFM HVDC System for Korea’s West-Coast Energy Highway",
+      "authors": "J. C. Lee, M. Kim, and K. Hur",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2026",
+      "month": 7,
+      "pages": "pp. 1–5",
+      "recordURL": "https://doi.org/10.1109/pesgm58988.2026.11693683",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/pesgm58988.2026.11693683",
+      "id": "conference-1163c508bfdc",
+      "kind": "Conference Paper",
+      "citation": "J. C. Lee, M. Kim, and K. Hur, “From ±120 kV BTB HVDC Experience to the Design of a ±525 kV 2 GW GFM HVDC System for Korea’s West-Coast Energy Highway,” IEEE Power & Energy Society General Meeting (PESGM), 2026, pp. 1–5. DOI: 10.1109/pesgm58988.2026.11693683."
+    },
+    {
+      "name": "Impedance-based Root Cause Analysis and Grid-Side Damping of a Converter Driven Low-Frequency Oscillation in a High-IBR Grid",
+      "authors": "S. Kim, K. Hur, C. Rhim, and S. Kang",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2026",
+      "month": 7,
+      "pages": "pp. 1–5",
+      "recordURL": "https://doi.org/10.1109/pesgm58988.2026.11693810",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/pesgm58988.2026.11693810",
+      "id": "conference-7b2fc0bc3ad0",
+      "kind": "Conference Paper",
+      "citation": "S. Kim, K. Hur, C. Rhim, and S. Kang, “Impedance-based Root Cause Analysis and Grid-Side Damping of a Converter Driven Low-Frequency Oscillation in a High-IBR Grid,” IEEE Power & Energy Society General Meeting (PESGM), 2026, pp. 1–5. DOI: 10.1109/pesgm58988.2026.11693810."
+    },
+    {
+      "name": "Unified Energy-Forming Framework for MMCs: Seamless GFL/GFM Transition via Internal Energy",
+      "authors": "J. Lee and K. Hur",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2026",
+      "month": 7,
+      "pages": "pp. 1–5",
+      "recordURL": "https://doi.org/10.1109/pesgm58988.2026.11693212",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/pesgm58988.2026.11693212",
+      "id": "conference-88d653ad5c1b",
+      "kind": "Conference Paper",
+      "citation": "J. Lee and K. Hur, “Unified Energy-Forming Framework for MMCs: Seamless GFL/GFM Transition via Internal Energy,” IEEE Power & Energy Society General Meeting (PESGM), 2026, pp. 1–5. DOI: 10.1109/pesgm58988.2026.11693212."
+    },
+    {
+      "name": "Active Harmonic Filtering with Low Voltage VFD for Shaft Generator",
+      "authors": "S. Kim, K. Hur, S. W. Hwang, and S.-K. Sul",
+      "conference": "IEEE Energy Conversion Congress and Exposition (ECCE)",
+      "year": "2025",
+      "month": 10,
+      "pages": "pp. 1–6",
+      "doi": "10.1109/ECCE58356.2025.11259687",
+      "recordURL": "https://doi.org/10.1109/ECCE58356.2025.11259687",
+      "recordLabel": "Publisher",
+      "id": "conference-e38d3f100cbc",
+      "kind": "Conference Paper",
+      "citation": "S. Kim, K. Hur, S. W. Hwang, and S.-K. Sul, “Active Harmonic Filtering with Low Voltage VFD for Shaft Generator,” IEEE Energy Conversion Congress and Exposition (ECCE), 2025, pp. 1–6. DOI: 10.1109/ECCE58356.2025.11259687."
+    },
+    {
+      "name": "Novel Breakerless Medium-Voltage DC Marine Power Systems for Energy-Mixed Electric Ships",
+      "authors": "S. Kim, K. Hur, N. Kang, J. Yoo, S. Kim, S. K. Sul, D. Raymond, Y. Akhare, J. Tomdio, and J. Wang",
+      "conference": "IEEE Electric Ship Technologies Symposium (ESTS)",
+      "year": "2025",
+      "month": 8,
+      "pages": "pp. 353–358",
+      "doi": "10.1109/ESTS62818.2025.11152458",
+      "recordURL": "https://doi.org/10.1109/ESTS62818.2025.11152458",
+      "recordLabel": "Publisher",
+      "id": "conference-fd985168f6c1",
+      "kind": "Conference Paper",
+      "citation": "S. Kim, K. Hur, N. Kang, J. Yoo, S. Kim, S. K. Sul, D. Raymond, Y. Akhare, J. Tomdio, and J. Wang, “Novel Breakerless Medium-Voltage DC Marine Power Systems for Energy-Mixed Electric Ships,” IEEE Electric Ship Technologies Symposium (ESTS), 2025, pp. 353–358. DOI: 10.1109/ESTS62818.2025.11152458."
+    },
+    {
+      "name": "Assessing the Critical Inertial Energy of Power Systems and the Impact of Grid-Forming Inverter-Based Sources on the Frequency Stability",
+      "authors": "N. D. Nguyen, H. W. Lim, J. Lee, S. Oh, J. Song, K. Hur, and J. W. Shim",
+      "conference": "International Conference on Electrical Engineering (ICEE)",
+      "year": "2023",
+      "month": 7,
+      "recordURL": "https://sites.google.com/view/jaewshim/publications",
+      "recordLabel": "University Publication List",
+      "id": "conference-026a54ba8903",
+      "kind": "Conference Paper",
+      "citation": "N. D. Nguyen, H. W. Lim, J. Lee, S. Oh, J. Song, K. Hur, and J. W. Shim, “Assessing the Critical Inertial Energy of Power Systems and the Impact of Grid-Forming Inverter-Based Sources on the Frequency Stability,” International Conference on Electrical Engineering (ICEE), 2023."
+    },
+    {
+      "name": "An Improved High-Accuracy Interpolation Method for Switching Devices in EMT Simulation Programs",
+      "authors": "J. Na, H. Kim, H. Zhao, A. M. Gole, and K. Hur",
+      "conference": "International Conference on Power Systems Transients (IPST)",
+      "year": "2023",
+      "month": 6,
+      "paperNumber": "23IPST097",
+      "recordURL": "https://www.ipstconf.org/papers/Proc_IPST2023/23IPST097.pdf",
+      "recordLabel": "Proceedings",
+      "id": "conference-eeb3dc3ef4d3",
+      "kind": "Conference Paper",
+      "citation": "J. Na, H. Kim, H. Zhao, A. M. Gole, and K. Hur, “An Improved High-Accuracy Interpolation Method for Switching Devices in EMT Simulation Programs,” International Conference on Power Systems Transients (IPST), 2023, 23IPST097."
+    },
+    {
+      "name": "Forecasting the Bus Voltage in Distribution System Influenced by PV Sources Using BI-LSTMS Method",
+      "authors": "N. D. Nguyen, N. N. Thanh, T. Nam, M. Ko, K. Hur, and J. W. Shim",
+      "conference": "International Conference on Advanced Power System Automation and Protection (APAP)",
+      "year": "2021",
+      "month": 10,
+      "recordURL": "https://sites.google.com/view/jaewshim/publications",
+      "recordLabel": "University Publication List",
+      "id": "conference-63aeabc8db87",
+      "kind": "Conference Paper",
+      "citation": "N. D. Nguyen, N. N. Thanh, T. Nam, M. Ko, K. Hur, and J. W. Shim, “Forecasting the Bus Voltage in Distribution System Influenced by PV Sources Using BI-LSTMS Method,” International Conference on Advanced Power System Automation and Protection (APAP), 2021."
+    },
+    {
+      "name": "Shaping the Transient Performance of Droop-Controlled Grid Forming Converters for Frequency Regulation",
+      "authors": "J. Kang and K. Hur",
+      "conference": "IEEE Energy Conversion Congress and Exposition – Asia (ECCE Asia)",
+      "year": "2021",
+      "month": 5,
+      "pages": "pp. 1777–1782",
+      "doi": "10.1109/ECCE-Asia49820.2021.9478987",
+      "recordURL": "https://doi.org/10.1109/ECCE-Asia49820.2021.9478987",
+      "recordLabel": "Publisher",
+      "id": "conference-8a409ab6d1dc",
+      "kind": "Conference Paper",
+      "citation": "J. Kang and K. Hur, “Shaping the Transient Performance of Droop-Controlled Grid Forming Converters for Frequency Regulation,” IEEE Energy Conversion Congress and Exposition – Asia (ECCE Asia), 2021, pp. 1777–1782. DOI: 10.1109/ECCE-Asia49820.2021.9478987."
+    },
+    {
+      "name": "ConvNet-Based Remaining Useful Life Prognosis of a Turbofan Engine",
+      "authors": "C. W. Hong, M. S. Ko, and K. Hur",
+      "conference": "IEEE International Conference on Knowledge Innovation and Invention (ICKII)",
+      "year": "2021",
+      "doi": "10.1109/ICKII51822.2021.9574745",
+      "recordURL": "https://doi.org/10.1109/ICKII51822.2021.9574745",
+      "recordLabel": "Publisher",
+      "pages": "pp. 190–193",
+      "id": "conference-ce735d6551d5",
+      "kind": "Conference Paper",
+      "citation": "C. W. Hong, M. S. Ko, and K. Hur, “ConvNet-Based Remaining Useful Life Prognosis of a Turbofan Engine,” IEEE International Conference on Knowledge Innovation and Invention (ICKII), 2021, pp. 190–193. DOI: 10.1109/ICKII51822.2021.9574745."
+    },
+    {
+      "name": "Explainable Artificial Intelligence for the Remaining Useful Life Prognosis of the Turbofan Engines",
+      "authors": "C. W. Hong, C. Lee, K. Lee, M. S. Ko, and K. Hur",
+      "conference": "IEEE International Conference on Knowledge Innovation and Invention (ICKII)",
+      "year": "2020",
+      "recordURL": "https://doi.org/10.1109/ickii50300.2020.9318912",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/ickii50300.2020.9318912",
+      "pages": "pp. 144–147",
+      "id": "conference-e341532f49d9",
+      "kind": "Conference Paper",
+      "citation": "C. W. Hong, C. Lee, K. Lee, M. S. Ko, and K. Hur, “Explainable Artificial Intelligence for the Remaining Useful Life Prognosis of the Turbofan Engines,” IEEE International Conference on Knowledge Innovation and Invention (ICKII), 2020, pp. 144–147. DOI: 10.1109/ickii50300.2020.9318912."
+    },
+    {
+      "name": "Cluster Voltage Balancing Control for Modular Multilevel Converter with Cluster Phase-Shifted Nearest Level Control",
+      "authors": "J. Na, H. Kim, S. Kim, C. K. Kim, and K. Hur",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2020",
+      "pages": "pp. 1–5",
+      "recordURL": "https://doi.org/10.1109/pesgm41954.2020.9281866",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/pesgm41954.2020.9281866",
+      "id": "conference-f87d1ec00d03",
+      "kind": "Conference Paper",
+      "citation": "J. Na, H. Kim, S. Kim, C. K. Kim, and K. Hur, “Cluster Voltage Balancing Control for Modular Multilevel Converter with Cluster Phase-Shifted Nearest Level Control,” IEEE Power & Energy Society General Meeting (PESGM), 2020, pp. 1–5. DOI: 10.1109/pesgm41954.2020.9281866."
+    },
+    {
+      "name": "Multivariate Time Series Forecasting for Remaining Useful Life of Turbofan Engine Using Deep-Stacked Neural Network and Correlation Analysis",
+      "authors": "C. W. Hong, K. Lee, M. S. Ko, J. K. Kim, K. Oh, and K. Hur",
+      "conference": "IEEE International Conference on Big Data and Smart Computing (BigComp)",
+      "year": "2020",
+      "recordURL": "https://doi.org/10.1109/bigcomp48618.2020.00-98",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/bigcomp48618.2020.00-98",
+      "pages": "pp. 63–70",
+      "id": "conference-ecf74f0ca6f2",
+      "kind": "Conference Paper",
+      "citation": "C. W. Hong, K. Lee, M. S. Ko, J. K. Kim, K. Oh, and K. Hur, “Multivariate Time Series Forecasting for Remaining Useful Life of Turbofan Engine Using Deep-Stacked Neural Network and Correlation Analysis,” IEEE International Conference on Big Data and Smart Computing (BigComp), 2020, pp. 63–70. DOI: 10.1109/bigcomp48618.2020.00-98."
+    },
+    {
+      "name": "Practical Challenges of Hybrid Simulations Interfacing with Real-Time Digital Simulators",
+      "authors": "P. Zadkhast, X. Lin, F. Howell, B. Ko, and K. Hur",
+      "conference": "International Conference on Power Systems Transients (IPST)",
+      "year": "2019",
+      "month": 6,
+      "pages": "pp. 1–6",
+      "paperNumber": "19IPST065",
+      "recordURL": "https://www.ipstconf.org/papers/Proc_IPST2019/19IPST065.pdf",
+      "recordLabel": "Proceedings",
+      "id": "conference-4024bb8df97c",
+      "kind": "Conference Paper",
+      "citation": "P. Zadkhast, X. Lin, F. Howell, B. Ko, and K. Hur, “Practical Challenges of Hybrid Simulations Interfacing with Real-Time Digital Simulators,” International Conference on Power Systems Transients (IPST), 2019, pp. 1–6, 19IPST065."
+    },
+    {
+      "name": "Multi-functional EV Charging Methodology Maximizing Capability for Coordinated Grid Frequency Control",
+      "authors": "J. W. Shim, G. Verbič, and K. Hur",
+      "conference": "International Conference on Power and Energy Systems (ICPES)",
+      "year": "2019",
+      "pages": "pp. 1–6",
+      "doi": "10.1109/ICPES47639.2019.9105553",
+      "recordURL": "https://doi.org/10.1109/ICPES47639.2019.9105553",
+      "recordLabel": "Publisher",
+      "id": "conference-c87c908802cf",
+      "kind": "Conference Paper",
+      "citation": "J. W. Shim, G. Verbič, and K. Hur, “Multi-functional EV Charging Methodology Maximizing Capability for Coordinated Grid Frequency Control,” International Conference on Power and Energy Systems (ICPES), 2019, pp. 1–6. DOI: 10.1109/ICPES47639.2019.9105553."
+    },
+    {
+      "name": "DC-Link Energy Control in Voltage Droop Strategy of Multi-Terminal DC System for AC Grid Frequency Support",
+      "authors": "C. Lee, H. Kim, J. W. Shim, and K. Hur",
+      "conference": "International Conference on Power and Energy Systems (ICPES)",
+      "year": "2019",
+      "pages": "pp. 1–6",
+      "doi": "10.1109/ICPES47639.2019.9105659",
+      "recordURL": "https://doi.org/10.1109/ICPES47639.2019.9105659",
+      "recordLabel": "Publisher",
+      "id": "conference-3d6d2d37265b",
+      "kind": "Conference Paper",
+      "citation": "C. Lee, H. Kim, J. W. Shim, and K. Hur, “DC-Link Energy Control in Voltage Droop Strategy of Multi-Terminal DC System for AC Grid Frequency Support,” International Conference on Power and Energy Systems (ICPES), 2019, pp. 1–6. DOI: 10.1109/ICPES47639.2019.9105659."
+    },
+    {
+      "name": "Analysis of MMC HVDC System Using Symmetric Coordinate Method",
+      "authors": "C. K. Kim, S. Y. Sim, S. M. Kim, and K. Hur",
+      "conference": "International Aegean Conference on Electrical Machines and Power Electronics (ACEMP) and International Conference on Optimization of Electrical and Electronic Equipment (OPTIM)",
+      "year": "2019",
+      "recordURL": "https://doi.org/10.1109/acemp-optim44294.2019.9007222",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/acemp-optim44294.2019.9007222",
+      "pages": "pp. 453–458",
+      "id": "conference-e7cba1e08ee2",
+      "kind": "Conference Paper",
+      "citation": "C. K. Kim, S. Y. Sim, S. M. Kim, and K. Hur, “Analysis of MMC HVDC System Using Symmetric Coordinate Method,” International Aegean Conference on Electrical Machines and Power Electronics (ACEMP) and International Conference on Optimization of Electrical and Electronic Equipment (OPTIM), 2019, pp. 453–458. DOI: 10.1109/acemp-optim44294.2019.9007222."
+    },
+    {
+      "name": "Distribution Voltage Regulation Using Combined Local and Central Control Based on Real-Time Data",
+      "authors": "M. Ko, S. Lim, J. Kim, and K. Hur",
+      "conference": "IEEE Milan PowerTech",
+      "year": "2019",
+      "pages": "pp. 1–6",
+      "recordURL": "https://doi.org/10.1109/ptc.2019.8810470",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/ptc.2019.8810470",
+      "id": "conference-c78bd2510536",
+      "kind": "Conference Paper",
+      "citation": "M. Ko, S. Lim, J. Kim, and K. Hur, “Distribution Voltage Regulation Using Combined Local and Central Control Based on Real-Time Data,” IEEE Milan PowerTech, 2019, pp. 1–6. DOI: 10.1109/ptc.2019.8810470."
+    },
+    {
+      "name": "Optimal Controller Design for Stabilizing a Power System with Multiple Converter-interfaced Generators",
+      "authors": "Y. Cho, R. Kim, M. Song, K. Y. Lee, and K. Hur",
+      "conference": "IFAC Workshop on Control of Smart Grid and Renewable Energy Systems (CSGRES)",
+      "year": "2019",
+      "pages": "pp. 75–80",
+      "doi": "10.1016/j.ifacol.2019.08.158",
+      "recordURL": "https://doi.org/10.1016/j.ifacol.2019.08.158",
+      "recordLabel": "Publisher",
+      "id": "conference-7538d5cedec6",
+      "kind": "Conference Paper",
+      "citation": "Y. Cho, R. Kim, M. Song, K. Y. Lee, and K. Hur, “Optimal Controller Design for Stabilizing a Power System with Multiple Converter-interfaced Generators,” IFAC Workshop on Control of Smart Grid and Renewable Energy Systems (CSGRES), 2019, pp. 75–80. DOI: 10.1016/j.ifacol.2019.08.158."
+    },
+    {
+      "name": "The Criterion of Constituting Converter Transformer Banks for Line-commuted Converter HVDC",
+      "authors": "",
+      "conference": "International Conference on Electrical Engineering (ICEE)",
+      "year": "2018",
+      "month": 6,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-b4f0dd91057f",
+      "kind": "Conference Paper",
+      "citation": "“The Criterion of Constituting Converter Transformer Banks for Line-commuted Converter HVDC,” International Conference on Electrical Engineering (ICEE), 2018."
+    },
+    {
+      "name": "Control Strategy of Multiple PV-STATCOMs for Grid Security Considering PV’s Capacity",
+      "authors": "",
+      "conference": "International Conference on Electrical Engineering (ICEE)",
+      "year": "2018",
+      "month": 6,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-e04218a4c61c",
+      "kind": "Conference Paper",
+      "citation": "“Control Strategy of Multiple PV-STATCOMs for Grid Security Considering PV’s Capacity,” International Conference on Electrical Engineering (ICEE), 2018."
+    },
+    {
+      "name": "CNN and GRU Combination Scheme for Bearing Anomaly Detection in Rotating Machinery Health Monitoring",
+      "authors": "K. Lee, J. K. Kim, J. Kim, K. Hur, and H. Kim",
+      "conference": "IEEE International Conference on Knowledge Innovation and Invention (ICKII)",
+      "year": "2018",
+      "recordURL": "https://doi.org/10.1109/ickii.2018.8569155",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/ickii.2018.8569155",
+      "pages": "pp. 102–105",
+      "id": "conference-7759803b9ee1",
+      "kind": "Conference Paper",
+      "citation": "K. Lee, J. K. Kim, J. Kim, K. Hur, and H. Kim, “CNN and GRU Combination Scheme for Bearing Anomaly Detection in Rotating Machinery Health Monitoring,” IEEE International Conference on Knowledge Innovation and Invention (ICKII), 2018, pp. 102–105. DOI: 10.1109/ickii.2018.8569155."
+    },
+    {
+      "name": "Stacked Convolutional Bidirectional LSTM Recurrent Neural Network for Bearing Anomaly Detection in Rotating Machinery Diagnostics",
+      "authors": "K. Lee, J. K. Kim, J. Kim, K. Hur, and H. Kim",
+      "conference": "IEEE International Conference on Knowledge Innovation and Invention (ICKII)",
+      "year": "2018",
+      "recordURL": "https://doi.org/10.1109/ickii.2018.8569065",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/ickii.2018.8569065",
+      "pages": "pp. 98–101",
+      "id": "conference-232d162af841",
+      "kind": "Conference Paper",
+      "citation": "K. Lee, J. K. Kim, J. Kim, K. Hur, and H. Kim, “Stacked Convolutional Bidirectional LSTM Recurrent Neural Network for Bearing Anomaly Detection in Rotating Machinery Diagnostics,” IEEE International Conference on Knowledge Innovation and Invention (ICKII), 2018, pp. 98–101. DOI: 10.1109/ickii.2018.8569065."
+    },
+    {
+      "name": "Fault-Tolerant Operation Scheme for Modular Multilevel Converter Under Arm Energy Imbalance",
+      "authors": "J. Kang, H. Kim, K. Hur, H. J. Jung, and D. S. Lee",
+      "conference": "IEEE International Conference on Power Electronics and Drive Systems (PEDS)",
+      "year": "2017",
+      "month": 12,
+      "pages": "pp. 801–807",
+      "doi": "10.1109/PEDS.2017.8289247",
+      "recordURL": "https://doi.org/10.1109/PEDS.2017.8289247",
+      "recordLabel": "Publisher",
+      "id": "conference-6f628fb1620a",
+      "kind": "Conference Paper",
+      "citation": "J. Kang, H. Kim, K. Hur, H. J. Jung, and D. S. Lee, “Fault-Tolerant Operation Scheme for Modular Multilevel Converter Under Arm Energy Imbalance,” IEEE International Conference on Power Electronics and Drive Systems (PEDS), 2017, pp. 801–807. DOI: 10.1109/PEDS.2017.8289247."
+    },
+    {
+      "name": "Multi-objective Conservation Voltage Reduction Planning: Hierarchical VS. Heuristic",
+      "authors": "",
+      "conference": "International Technical Conference on Circuits/Systems, Computers and Communications (ITC-CSCC)",
+      "year": "2017",
+      "month": 7,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-e27f196a07f9",
+      "kind": "Conference Paper",
+      "citation": "“Multi-objective Conservation Voltage Reduction Planning: Hierarchical VS. Heuristic,” International Technical Conference on Circuits/Systems, Computers and Communications (ITC-CSCC), 2017."
+    },
+    {
+      "name": "Spurious Inductor Loss of High Switching Power Converter in EMT Simulation Study",
+      "authors": "J. Na, H. Kim, C. Lee, and K. Hur",
+      "conference": "International Conference on Power Systems Transients (IPST)",
+      "year": "2017",
+      "month": 6,
+      "paperNumber": "17IPST192",
+      "recordURL": "https://www.ipstconf.org/papers/Proc_IPST2017/17IPST192.pdf",
+      "recordLabel": "Proceedings",
+      "id": "conference-332e99648312",
+      "kind": "Conference Paper",
+      "citation": "J. Na, H. Kim, C. Lee, and K. Hur, “Spurious Inductor Loss of High Switching Power Converter in EMT Simulation Study,” International Conference on Power Systems Transients (IPST), 2017, 17IPST192."
+    },
+    {
+      "name": "Enabling DC Fault Blocking Capability of Hybrid Modular Multilevel Converter HVDC Using Asymmetrical Full-Bridge Submodule",
+      "authors": "H. Kim, J. Kang, S. Kim, J. Na, K. Hur, D. Lee, and Y. Kwon",
+      "conference": "CIGRE Paris Session",
+      "year": "2016",
+      "month": 8,
+      "paperNumber": "B4-115",
+      "recordURL": "https://www.e-cigre.org/publications/detail/b4-115-2016-enabling-dc-fault-blocking-capability-of-hybrid-modular-multilevel-converter-hvdc-using-asymmetrical-full-bridge-submodule.html",
+      "recordLabel": "Proceedings",
+      "id": "conference-50c76a8fdc4f",
+      "kind": "Conference Paper",
+      "citation": "H. Kim, J. Kang, S. Kim, J. Na, K. Hur, D. Lee, and Y. Kwon, “Enabling DC Fault Blocking Capability of Hybrid Modular Multilevel Converter HVDC Using Asymmetrical Full-Bridge Submodule,” CIGRE Paris Session, 2016, B4-115."
+    },
+    {
+      "name": "A Study on Synchronizing Two Separate RTDS Simulation Instances",
+      "authors": "I. K. Park, P. Forsyth, H. Kim, and K. Hur",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2016",
+      "month": 7,
+      "pages": "pp. 1–5",
+      "doi": "10.1109/PESGM.2016.7741257",
+      "recordURL": "https://doi.org/10.1109/PESGM.2016.7741257",
+      "recordLabel": "Publisher",
+      "id": "conference-28b391993c5f",
+      "kind": "Conference Paper",
+      "citation": "I. K. Park, P. Forsyth, H. Kim, and K. Hur, “A Study on Synchronizing Two Separate RTDS Simulation Instances,” IEEE Power & Energy Society General Meeting (PESGM), 2016, pp. 1–5. DOI: 10.1109/PESGM.2016.7741257."
+    },
+    {
+      "name": "Integrating TCSC to Enhance Transmission Capability and Security: Feasibility Studies for Korean Electric Power System",
+      "authors": "H. J. Lee, S. H. Kim, K. Hur, J. S. Choi, H. J. Oh, B. J. Lee, G. Jang, and J. H. Chow",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2016",
+      "month": 7,
+      "pages": "pp. 1–6",
+      "recordURL": "https://www.proceedings.com/content/031/031972webtoc.pdf",
+      "recordLabel": "Proceedings",
+      "id": "conference-3c5952d820ff",
+      "kind": "Conference Paper",
+      "citation": "H. J. Lee, S. H. Kim, K. Hur, J. S. Choi, H. J. Oh, B. J. Lee, G. Jang, and J. H. Chow, “Integrating TCSC to Enhance Transmission Capability and Security: Feasibility Studies for Korean Electric Power System,” IEEE Power & Energy Society General Meeting (PESGM), 2016, pp. 1–6."
+    },
+    {
+      "name": "Decentralized Operation of Multiple Energy Storage Systems: SOC Management for Frequency Regulation",
+      "authors": "J. W. Shim, G. Verbič, K. An, J. H. Lee, and K. Hur",
+      "conference": "IEEE International Conference on Power System Technology (POWERCON)",
+      "year": "2016",
+      "pages": "pp. 1–5",
+      "recordURL": "https://doi.org/10.1109/powercon.2016.7754038",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/powercon.2016.7754038",
+      "id": "conference-cb48f60c1357",
+      "kind": "Conference Paper",
+      "citation": "J. W. Shim, G. Verbič, K. An, J. H. Lee, and K. Hur, “Decentralized Operation of Multiple Energy Storage Systems: SOC Management for Frequency Regulation,” IEEE International Conference on Power System Technology (POWERCON), 2016, pp. 1–5. DOI: 10.1109/powercon.2016.7754038."
+    },
+    {
+      "name": "Improvement of Transient Stability through Exploiting HVDC Overloading Capability considering FACTS Interaction",
+      "authors": "",
+      "conference": "International High Voltage Direct Current Conference",
+      "year": "2015",
+      "month": 10,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-488d21e5903f",
+      "kind": "Conference Paper",
+      "citation": "“Improvement of Transient Stability through Exploiting HVDC Overloading Capability considering FACTS Interaction,” International High Voltage Direct Current Conference, 2015."
+    },
+    {
+      "name": "Grid-Adaptive Limitation of Short Circuit Current Contribution of Wind Power Plant with Superconducting Fault Current Controller",
+      "authors": "S. Kim, J. W. Shim, K. Hur, and E. A. Al-Ammar",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2015",
+      "month": 7,
+      "pages": "pp. 1–5",
+      "recordURL": "https://doi.org/10.1109/pesgm.2015.7286421",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/pesgm.2015.7286421",
+      "id": "conference-467cfd340207",
+      "kind": "Conference Paper",
+      "citation": "S. Kim, J. W. Shim, K. Hur, and E. A. Al-Ammar, “Grid-Adaptive Limitation of Short Circuit Current Contribution of Wind Power Plant with Superconducting Fault Current Controller,” IEEE Power & Energy Society General Meeting (PESGM), 2015, pp. 1–5. DOI: 10.1109/pesgm.2015.7286421."
+    },
+    {
+      "name": "DC Fault Protection for Modular Multilevel Converter HVDC Using Asymmetrical Unipolar Full-Bridge Submodule",
+      "authors": "H. Kim, J. Kang, S. Kim, C. K. Kim, and K. Hur",
+      "conference": "International Conference on Power Electronics – ECCE Asia (ICPE–ECCE Asia)",
+      "year": "2015",
+      "month": 6,
+      "pages": "pp. 1083–1089",
+      "doi": "10.1109/ICPE.2015.7167915",
+      "recordURL": "https://doi.org/10.1109/ICPE.2015.7167915",
+      "recordLabel": "Publisher",
+      "id": "conference-73070c386ab4",
+      "kind": "Conference Paper",
+      "citation": "H. Kim, J. Kang, S. Kim, C. K. Kim, and K. Hur, “DC Fault Protection for Modular Multilevel Converter HVDC Using Asymmetrical Unipolar Full-Bridge Submodule,” International Conference on Power Electronics – ECCE Asia (ICPE–ECCE Asia), 2015, pp. 1083–1089. DOI: 10.1109/ICPE.2015.7167915."
+    },
+    {
+      "name": "Three Control Options for Integrating Wind Power System Using Hybrid Energy Storage System",
+      "authors": "S. M. Kim, J. W. Shim, Y. Cho, and K. Hur",
+      "conference": "International Conference on Power Electronics – ECCE Asia (ICPE–ECCE Asia)",
+      "year": "2015",
+      "month": 6,
+      "doi": "10.1109/ICPE.2015.7167889",
+      "recordURL": "https://doi.org/10.1109/ICPE.2015.7167889",
+      "recordLabel": "Publisher",
+      "pages": "pp. 908–913",
+      "id": "conference-093d06767c9e",
+      "kind": "Conference Paper",
+      "citation": "S. M. Kim, J. W. Shim, Y. Cho, and K. Hur, “Three Control Options for Integrating Wind Power System Using Hybrid Energy Storage System,” International Conference on Power Electronics – ECCE Asia (ICPE–ECCE Asia), 2015, pp. 908–913. DOI: 10.1109/ICPE.2015.7167889."
+    },
+    {
+      "name": "Impact of Large Scale Penetration of Concentrated Solar Thermal Power on Oscillatory Stability of the Australian Future Grid",
+      "authors": "J. W. Shim, G. Verbič, K. Hur, and D. J. Hill",
+      "conference": "International Workshop on Integration of Solar Power into Power Systems",
+      "year": "2014",
+      "month": 11,
+      "recordURL": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_RwnfWYAAAAJ&citation_for_view=_RwnfWYAAAAJ:NhqRSupF_l8C",
+      "recordLabel": "Google Scholar",
+      "id": "conference-9d7e8bfa42a8",
+      "kind": "Conference Paper",
+      "citation": "J. W. Shim, G. Verbič, K. Hur, and D. J. Hill, “Impact of Large Scale Penetration of Concentrated Solar Thermal Power on Oscillatory Stability of the Australian Future Grid,” International Workshop on Integration of Solar Power into Power Systems, 2014."
+    },
+    {
+      "name": "Assessment of Harmonics and Resonance Concerns in Planning Offshore Wind Power Plant",
+      "authors": "C. Lee, Y. Cho, E. A. Al-Ammar, and K. Hur",
+      "conference": "International Conference on Wind Energy Grid-Adaptive Technologies (WEGAT)",
+      "year": "2014",
+      "month": 10,
+      "recordURL": "https://scholar.google.com/scholar?q=%22Assessment%20of%20Harmonics%20and%20Resonance%20Concerns%20in%20Planning%20Offshore%20Wind%20Power%20Plant%22",
+      "recordLabel": "Search on Google Scholar",
+      "id": "conference-ca83da7ca31b",
+      "kind": "Conference Paper",
+      "citation": "C. Lee, Y. Cho, E. A. Al-Ammar, and K. Hur, “Assessment of Harmonics and Resonance Concerns in Planning Offshore Wind Power Plant,” International Conference on Wind Energy Grid-Adaptive Technologies (WEGAT), 2014."
+    },
+    {
+      "name": "Impact Analysis of Variable Generation on Small Signal Stability",
+      "authors": "J. W. Shim, G. Verbič, K. Hur, and D. J. Hill",
+      "conference": "Australasian Universities Power Engineering Conference (AUPEC)",
+      "year": "2014",
+      "month": 9,
+      "pages": "pp. 1–6",
+      "recordURL": "https://doi.org/10.1109/aupec.2014.6966584",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/aupec.2014.6966584",
+      "id": "conference-ab64adc742e4",
+      "kind": "Conference Paper",
+      "citation": "J. W. Shim, G. Verbič, K. Hur, and D. J. Hill, “Impact Analysis of Variable Generation on Small Signal Stability,” Australasian Universities Power Engineering Conference (AUPEC), 2014, pp. 1–6. DOI: 10.1109/aupec.2014.6966584."
+    },
+    {
+      "name": "Grid-Adaptive Equivalencing of Power System for Generator Tripping",
+      "authors": "D. Min, K. Hur, and S. J. Kim",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2014",
+      "month": 7,
+      "pages": "pp. 1–5",
+      "recordURL": "https://doi.org/10.1109/pesgm.2014.6939422",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/pesgm.2014.6939422",
+      "id": "conference-60c5d4ddfb64",
+      "kind": "Conference Paper",
+      "citation": "D. Min, K. Hur, and S. J. Kim, “Grid-Adaptive Equivalencing of Power System for Generator Tripping,” IEEE Power & Energy Society General Meeting (PESGM), 2014, pp. 1–5. DOI: 10.1109/pesgm.2014.6939422."
+    },
+    {
+      "name": "Improved PD-PWM for Minimizing Harmonics of Multilevel Converter Using Gradient Optimization",
+      "authors": "G. T. Son, Y. H. Chung, S. T. Baek, H. J. Kim, T. S. Nam, K. Hur, and J. W. Park",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2014",
+      "month": 7,
+      "pages": "pp. 1–5",
+      "recordURL": "https://doi.org/10.1109/pesgm.2014.6939552",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/pesgm.2014.6939552",
+      "id": "conference-3af676aed748",
+      "kind": "Conference Paper",
+      "citation": "G. T. Son, Y. H. Chung, S. T. Baek, H. J. Kim, T. S. Nam, K. Hur, and J. W. Park, “Improved PD-PWM for Minimizing Harmonics of Multilevel Converter Using Gradient Optimization,” IEEE Power & Energy Society General Meeting (PESGM), 2014, pp. 1–5. DOI: 10.1109/pesgm.2014.6939552."
+    },
+    {
+      "name": "Capacitor Voltage Balancing Schemes for High-Voltage Modular Multilevel Converters",
+      "authors": "",
+      "conference": "International Conference on Electrical Engineering (ICEE)",
+      "year": "2014",
+      "month": 6,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-5342942d9012",
+      "kind": "Conference Paper",
+      "citation": "“Capacitor Voltage Balancing Schemes for High-Voltage Modular Multilevel Converters,” International Conference on Electrical Engineering (ICEE), 2014."
+    },
+    {
+      "name": "Keeping the Battery Energy Storage System On Using Reference Compensation Method For Dispatchable Wind",
+      "authors": "",
+      "conference": "International Conference on Electrical Engineering (ICEE)",
+      "year": "2014",
+      "month": 6,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-7b73e14bb47c",
+      "kind": "Conference Paper",
+      "citation": "“Keeping the Battery Energy Storage System On Using Reference Compensation Method For Dispatchable Wind,” International Conference on Electrical Engineering (ICEE), 2014."
+    },
+    {
+      "name": "Validation for Compatible Modular Multilevel Converter Models Using PSCAD/EMTDC",
+      "authors": "H. J. Kim, S. Jung, F. Mosallat, and K. Hur",
+      "conference": "IEEE PES Asia-Pacific Power and Energy Engineering Conference (APPEEC)",
+      "year": "2013",
+      "month": 12,
+      "pages": "pp. 1–6",
+      "doi": "10.1109/APPEEC.2013.6837275",
+      "recordURL": "https://doi.org/10.1109/APPEEC.2013.6837275",
+      "recordLabel": "Publisher",
+      "id": "conference-73becbeb8fd2",
+      "kind": "Conference Paper",
+      "citation": "H. J. Kim, S. Jung, F. Mosallat, and K. Hur, “Validation for Compatible Modular Multilevel Converter Models Using PSCAD/EMTDC,” IEEE PES Asia-Pacific Power and Energy Engineering Conference (APPEEC), 2013, pp. 1–6. DOI: 10.1109/APPEEC.2013.6837275."
+    },
+    {
+      "name": "Synchrophasor Based Special Protection Scheme: Case Studies of the Korea Power System",
+      "authors": "",
+      "conference": "International Conference on Advanced Power System Automation and Protection (APAP)",
+      "year": "2013",
+      "month": 10,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-05651a0139ea",
+      "kind": "Conference Paper",
+      "citation": "“Synchrophasor Based Special Protection Scheme: Case Studies of the Korea Power System,” International Conference on Advanced Power System Automation and Protection (APAP), 2013."
+    },
+    {
+      "name": "Enhanced Frequency Regulation Service Using Hybrid Energy Storage System Against Increasing Power-Load Variability",
+      "authors": "Y. Cho, J. W. Shim, S. J. Kim, S. W. Min, and K. Hur",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2013",
+      "month": 7,
+      "pages": "pp. 1–5",
+      "doi": "10.1109/PESMG.2013.6672784",
+      "recordURL": "https://doi.org/10.1109/PESMG.2013.6672784",
+      "recordLabel": "Publisher",
+      "id": "conference-5bc97dc9b9c9",
+      "kind": "Conference Paper",
+      "citation": "Y. Cho, J. W. Shim, S. J. Kim, S. W. Min, and K. Hur, “Enhanced Frequency Regulation Service Using Hybrid Energy Storage System Against Increasing Power-Load Variability,” IEEE Power & Energy Society General Meeting (PESGM), 2013, pp. 1–5. DOI: 10.1109/PESMG.2013.6672784."
+    },
+    {
+      "name": "On Determining the Firing Angle of Smart Fault Current Controller through Harmonic Evaluation",
+      "authors": "J. W. Shim, S. Kim, and K. Hur",
+      "conference": "International Conference on Electrical Engineering (ICEE)",
+      "year": "2013",
+      "month": 7,
+      "recordURL": "https://sites.google.com/view/jaewshim/publications",
+      "recordLabel": "University Publication List",
+      "id": "conference-78c5cacaa6ec",
+      "kind": "Conference Paper",
+      "citation": "J. W. Shim, S. Kim, and K. Hur, “On Determining the Firing Angle of Smart Fault Current Controller through Harmonic Evaluation,” International Conference on Electrical Engineering (ICEE), 2013."
+    },
+    {
+      "name": "Aggregation of Induction Machine Load Models using Coherency-Based Technique",
+      "authors": "K. An, J. K. Kim, K. B. Song, J. D. Park, J. Shin, Y. H. Kwon, J. W. Park, and K. Hur",
+      "conference": "International Smart Grid Conference and Exhibition (ISGC)",
+      "year": "2013",
+      "month": 7,
+      "recordURL": "https://pcsl.yonsei.ac.kr/pages/page_64.php",
+      "recordLabel": "University Publication List",
+      "pages": "pp. 387–391",
+      "id": "conference-0f8a4f476d1d",
+      "kind": "Conference Paper",
+      "citation": "K. An, J. K. Kim, K. B. Song, J. D. Park, J. Shin, Y. H. Kwon, J. W. Park, and K. Hur, “Aggregation of Induction Machine Load Models using Coherency-Based Technique,” International Smart Grid Conference and Exhibition (ISGC), 2013, pp. 387–391."
+    },
+    {
+      "name": "Improved Computation of Levenberg-Marquardt Optimization used in Measurement-based Dynamic Load Modeling",
+      "authors": "J. K. Kim, K. An, K. B. Song, J. D. Park, J. Shin, Y. H. Kwon, J. W. Park, and K. Hur",
+      "conference": "International Smart Grid Conference and Exhibition (ISGC)",
+      "year": "2013",
+      "month": 7,
+      "recordURL": "https://pcsl.yonsei.ac.kr/pages/page_64.php",
+      "recordLabel": "University Publication List",
+      "pages": "pp. 381–386",
+      "id": "conference-ef1fe091757a",
+      "kind": "Conference Paper",
+      "citation": "J. K. Kim, K. An, K. B. Song, J. D. Park, J. Shin, Y. H. Kwon, J. W. Park, and K. Hur, “Improved Computation of Levenberg-Marquardt Optimization used in Measurement-based Dynamic Load Modeling,” International Smart Grid Conference and Exhibition (ISGC), 2013, pp. 381–386."
+    },
+    {
+      "name": "Feasibility Study of Multi-Infeed HVDC in Jeju Island using PSCAD/EMTDC",
+      "authors": "",
+      "conference": "International Smart Grid Conference and Exhibition (ISGC)",
+      "year": "2013",
+      "month": 7,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-d5190a8d4c04",
+      "kind": "Conference Paper",
+      "citation": "“Feasibility Study of Multi-Infeed HVDC in Jeju Island using PSCAD/EMTDC,” International Smart Grid Conference and Exhibition (ISGC), 2013."
+    },
+    {
+      "name": "Computationally Efficient Sub-Module Selection Scheme for Voltage Balancing Controller of Modular Multilevel Converter",
+      "authors": "G. T. Son, K. Hur, J. W. Park, S. T. Baek, U. H. Lee, and Y. H. Chung",
+      "conference": "CIGRE Paris Session",
+      "year": "2012",
+      "month": 8,
+      "paperNumber": "B4-202",
+      "recordURL": "https://www.e-cigre.org/publications/detail/b4-202-2012-computationally-efficient-sub-module-selection-scheme-for-voltage-balancing-controller-of-modular-multilevel-converter.html",
+      "recordLabel": "Proceedings",
+      "id": "conference-8a84f91ae2ba",
+      "kind": "Conference Paper",
+      "citation": "G. T. Son, K. Hur, J. W. Park, S. T. Baek, U. H. Lee, and Y. H. Chung, “Computationally Efficient Sub-Module Selection Scheme for Voltage Balancing Controller of Modular Multilevel Converter,” CIGRE Paris Session, 2012, B4-202."
+    },
+    {
+      "name": "Modeling and Analysis of Bipolar HVDC Interlink for Tanzania Power Grid",
+      "authors": "S. Kihwele, D. Min, H. J. Kim, and K. Hur",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2012",
+      "month": 7,
+      "pages": "pp. 1–7",
+      "recordURL": "https://www.proceedings.com/content/016/016198webtoc.pdf",
+      "recordLabel": "Proceedings",
+      "id": "conference-e6cb66776f46",
+      "kind": "Conference Paper",
+      "citation": "S. Kihwele, D. Min, H. J. Kim, and K. Hur, “Modeling and Analysis of Bipolar HVDC Interlink for Tanzania Power Grid,” IEEE Power & Energy Society General Meeting (PESGM), 2012, pp. 1–7."
+    },
+    {
+      "name": "Measurement-based Load Modeling for Electric Power Systems: A Comparison Study of Methods for Estimating ZIP Parameters of the Model",
+      "authors": "",
+      "conference": "International Conference on Electronics, Information and Communication (ICEIC)",
+      "year": "2012",
+      "month": 2,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-197e1220760e",
+      "kind": "Conference Paper",
+      "citation": "“Measurement-based Load Modeling for Electric Power Systems: A Comparison Study of Methods for Estimating ZIP Parameters of the Model,” International Conference on Electronics, Information and Communication (ICEIC), 2012."
+    },
+    {
+      "name": "Control Strategies to Improve Protection Capability of DFIGs During Grid Disturbances",
+      "authors": "",
+      "conference": "International Conference on Electronics, Information and Communication (ICEIC)",
+      "year": "2012",
+      "month": 2,
+      "recordURL": "https://ee.yonsei.ac.kr/faculty/name_search.do?mode=view&userId=JJtq79ATsY1zIN2hS1393A%3D%3D&sosokcd=#conference",
+      "recordLabel": "Yonsei Faculty Information",
+      "id": "conference-e499e54e3fda",
+      "kind": "Conference Paper",
+      "citation": "“Control Strategies to Improve Protection Capability of DFIGs During Grid Disturbances,” International Conference on Electronics, Information and Communication (ICEIC), 2012."
+    },
+    {
+      "name": "A Survey of Signal Processing Algorithms for Estimating Power System Modal Parameters",
+      "authors": "D. Min, J. Yoo, J. Heo, and K. Hur",
+      "conference": "IEEE International Midwest Symposium on Circuits and Systems (MWSCAS)",
+      "year": "2011",
+      "month": 8,
+      "pages": "pp. 1–4",
+      "recordURL": "https://doi.org/10.1109/mwscas.2011.6026449",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/mwscas.2011.6026449",
+      "id": "conference-b10e2f24e9c4",
+      "kind": "Conference Paper",
+      "citation": "D. Min, J. Yoo, J. Heo, and K. Hur, “A Survey of Signal Processing Algorithms for Estimating Power System Modal Parameters,” IEEE International Midwest Symposium on Circuits and Systems (MWSCAS), 2011, pp. 1–4. DOI: 10.1109/mwscas.2011.6026449."
+    },
+    {
+      "name": "Dynamic Interactions Among Multiple FACTS Controllers—A Survey",
+      "authors": "H. J. Kim, T. Nam, K. Hur, B. Chang, J. H. Chow, and R. Entriken",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2011",
+      "month": 7,
+      "pages": "pp. 1–8",
+      "recordURL": "https://doi.org/10.1109/pes.2011.6039300",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/pes.2011.6039300",
+      "id": "conference-c9f8ccbff7ac",
+      "kind": "Conference Paper",
+      "citation": "H. J. Kim, T. Nam, K. Hur, B. Chang, J. H. Chow, and R. Entriken, “Dynamic Interactions Among Multiple FACTS Controllers—A Survey,” IEEE Power & Energy Society General Meeting (PESGM), 2011, pp. 1–8. DOI: 10.1109/pes.2011.6039300."
+    },
+    {
+      "name": "Output Feedback PID Based Governor Control to Improve Generator Damping for Power System Stabilization",
+      "authors": "K. I. Min, C. H. Jung, K. Hur, I.-Y. Jeon, and Y. H. Moon",
+      "conference": "IFAC World Congress",
+      "year": "2011",
+      "pages": "pp. 4964–4970",
+      "recordURL": "https://doi.org/10.3182/20110828-6-it-1002.01594",
+      "recordLabel": "Publisher",
+      "doi": "10.3182/20110828-6-it-1002.01594",
+      "id": "conference-3405ea5dcb12",
+      "kind": "Conference Paper",
+      "citation": "K. I. Min, C. H. Jung, K. Hur, I.-Y. Jeon, and Y. H. Moon, “Output Feedback PID Based Governor Control to Improve Generator Damping for Power System Stabilization,” IFAC World Congress, 2011, pp. 4964–4970. DOI: 10.3182/20110828-6-it-1002.01594."
+    },
+    {
+      "name": "Context Awareness-Based Disaggregation of Residential Load Consumption",
+      "authors": "J. Yoo, B. Park, and K. Hur",
+      "conference": "IFAC World Congress",
+      "year": "2011",
+      "pages": "pp. 13691–13695",
+      "recordURL": "https://doi.org/10.3182/20110828-6-it-1002.01783",
+      "recordLabel": "Publisher",
+      "doi": "10.3182/20110828-6-it-1002.01783",
+      "id": "conference-8e0f3b091636",
+      "kind": "Conference Paper",
+      "citation": "J. Yoo, B. Park, and K. Hur, “Context Awareness-Based Disaggregation of Residential Load Consumption,” IFAC World Congress, 2011, pp. 13691–13695. DOI: 10.3182/20110828-6-it-1002.01783."
+    },
+    {
+      "name": "Induction Machine Modeling for Distribution System Analysis—A Time Domain Solution",
+      "authors": "S. Santoso, K. Hur, and Z. Zhou",
+      "conference": "IEEE/PES Transmission & Distribution Conference and Exposition",
+      "year": "2006",
+      "month": 5,
+      "pages": "pp. 583–587",
+      "recordURL": "https://doi.org/10.1109/TDC.2006.1668561",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/TDC.2006.1668561",
+      "id": "conference-460c057e0711",
+      "kind": "Conference Paper",
+      "citation": "S. Santoso, K. Hur, and Z. Zhou, “Induction Machine Modeling for Distribution System Analysis—A Time Domain Solution,” IEEE/PES Transmission & Distribution Conference and Exposition, 2006, pp. 583–587. DOI: 10.1109/TDC.2006.1668561."
+    },
+    {
+      "name": "Analysis and Modeling of Dynamic Overvoltage Phenomena Due to Transformer Energizing",
+      "authors": "K. Hur and S. Santoso",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2005",
+      "month": 6,
+      "pages": "pp. 1929–1933",
+      "recordURL": "https://doi.org/10.1109/PES.2005.1489463",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/PES.2005.1489463",
+      "id": "conference-fe64dd5e22d8",
+      "kind": "Conference Paper",
+      "citation": "K. Hur and S. Santoso, “Analysis and Modeling of Dynamic Overvoltage Phenomena Due to Transformer Energizing,” IEEE Power & Energy Society General Meeting (PESGM), 2005, pp. 1929–1933. DOI: 10.1109/PES.2005.1489463."
+    },
+    {
+      "name": "Capacitor Bank Predictive Maintenance and Problem Identification Using Conventional Power Quality Monitoring Systems",
+      "authors": "S. R. McCormick, K. Hur, S. Santoso, A. Maitra, and A. Sundaram",
+      "conference": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "year": "2004",
+      "month": 6,
+      "pages": "pp. 1846–1850",
+      "recordURL": "https://doi.org/10.1109/PES.2004.1373199",
+      "recordLabel": "Publisher",
+      "doi": "10.1109/PES.2004.1373199",
+      "id": "conference-d0a307037b93",
+      "kind": "Conference Paper",
+      "citation": "S. R. McCormick, K. Hur, S. Santoso, A. Maitra, and A. Sundaram, “Capacitor Bank Predictive Maintenance and Problem Identification Using Conventional Power Quality Monitoring Systems,” IEEE Power & Energy Society General Meeting (PESGM), 2004, pp. 1846–1850. DOI: 10.1109/PES.2004.1373199."
+    },
+    {
+      "name": "Automatic Evaluation of Capacitor Bank Concerns Using a PQ Monitoring System",
+      "authors": "S. Santoso, K. Hur, C. Melhorn, and A. Maitra",
+      "conference": "EPRI Power Quality Applications Conference and Exhibition",
+      "year": "2004",
+      "month": 5,
+      "recordURL": "https://utw10119.utweb.utexas.edu/conference.html",
+      "recordLabel": "University Publication List",
+      "pages": "pp. 1–9",
+      "id": "conference-e5757419173b",
+      "kind": "Conference Paper",
+      "citation": "S. Santoso, K. Hur, C. Melhorn, and A. Maitra, “Automatic Evaluation of Capacitor Bank Concerns Using a PQ Monitoring System,” EPRI Power Quality Applications Conference and Exhibition, 2004, pp. 1–9."
+    },
+    {
+      "name": "A Study on the Design and Operation of Modular Cell Manufacturing Systems",
+      "authors": "K. B. Woo, S. S. Kim, and K. Hur",
+      "conference": "IFAC Workshop on Intelligent Manufacturing Systems (IMS)",
+      "year": "1997",
+      "pages": "pp. 165–170",
+      "recordURL": "https://doi.org/10.1016/s1474-6670(17)42715-7",
+      "recordLabel": "Publisher",
+      "doi": "10.1016/s1474-6670(17)42715-7",
+      "id": "conference-83e60e9e9ddc",
+      "kind": "Conference Paper",
+      "citation": "K. B. Woo, S. S. Kim, and K. Hur, “A Study on the Design and Operation of Modular Cell Manufacturing Systems,” IFAC Workshop on Intelligent Manufacturing Systems (IMS), 1997, pp. 165–170. DOI: 10.1016/s1474-6670(17)42715-7."
+    }
+  ]
 };

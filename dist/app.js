@@ -4,6 +4,8 @@
   const main = document.getElementById('main-content');
   const e = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   const area = id => D.areas.find(item => item.id === id);
+  const conferencePapers = D.conferencePapers ?? [];
+  const paperById = id => D.publications.find(paper => paper.id === id) ?? conferencePapers.find(paper => paper.id === id);
   const state = {research:'all',people:'all',pubType:'journals',patentScope:'all'};
   const iconPaths = {
     gfm:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 17 18 7M2 8h4m12 8h4M9 7c1-3 2 3 3 0m0 10h3"/>',
@@ -75,10 +77,16 @@
   function researchOverview() {
     return `<div class="research-topics">${D.research.map(researchCard).join('')}</div><details class="research-topic-list additional-topics"><summary>More research topics</summary><ul lang="en">${D.researchTopics.map(t=>`<li>${e(t)}</li>`).join('')}</ul></details>`;
   }
-  function bibliography(p) {return [p.journal,p.volume?`Vol. ${p.volume}`:'',p.issue?`No. ${p.issue}`:'',p.month?new Date(2000,p.month-1,1).toLocaleString('en',{month:'short'}):'',p.year].filter(Boolean).join(' · ');}
+  function bibliography(p) {return [p.conference??p.journal,p.volume?`Vol. ${p.volume}`:'',p.issue?`No. ${p.issue}`:'',p.pages,p.paperNumber,p.month?new Date(2000,p.month-1,1).toLocaleString('en',{month:'short'}):'',p.year].filter(Boolean).join(' · ');}
   function scholarLink(p) {return p.scholarURL || 'https://scholar.google.com/scholar?q='+encodeURIComponent(p.name);}
+  function publicationLink(p) {
+    const record = mediaURL(p.recordURL);
+    return record ? {url:record,label:p.recordLabel} : {url:scholarLink(p),label:p.scholarURL?'Google Scholar':'Search on Google Scholar'};
+  }
   function publicationRow(p,full=false) {
-    return `<div class="publication-row ${full?'full-publication':''}"><span class="paper-year">${e(p.year)}</span><div class="publication-content"><a class="paper-title" href="#/publications/${e(p.id)}"><h3 lang="${langFor(p.name)}">${e(p.name)}</h3>${icon('arrow','class="row-arrow"')}</a><p class="authors" lang="${langFor(p.authors)}">${e(p.authors)}</p><p class="journal">${e(bibliography(p))}</p>${full?`<div class="publication-bottom"><a class="inline-link" href="${e(scholarLink(p))}" target="_blank" rel="noopener noreferrer">${p.scholarURL?'Google Scholar':'Search on Google Scholar'} ↗</a><button class="citation-button" data-copy-citation="${e(p.id)}" aria-label="Copy citation for ${e(p.name)}">Copy Citation</button></div>`:''}</div></div>`;
+    const link = publicationLink(p);
+    const authors = p.authors ? `<p class="authors" lang="${langFor(p.authors)}">${e(p.authors)}</p>` : '';
+    return `<div class="publication-row ${full?'full-publication':''}"><span class="paper-year">${e(p.year)}</span><div class="publication-content"><a class="paper-title" href="#/publications/${e(p.id)}"><h3 lang="${langFor(p.name)}">${e(p.name)}</h3>${icon('arrow','class="row-arrow"')}</a>${authors}<p class="journal">${e(bibliography(p))}</p>${full?`<div class="publication-bottom"><a class="inline-link" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)} ↗</a><button class="citation-button" data-copy-citation="${e(p.id)}" aria-label="Copy citation for ${e(p.name)}">Copy Citation</button></div>`:''}</div></div>`;
   }
 
   function hubLink() {return `<div class="hub-link"><div><span class="eyebrow">RESEARCH CENTER</span><h2>C2 Grid Hub</h2></div><a class="text-link" href="${e(D.hub)}" target="_blank" rel="noopener noreferrer">Visit Website ${icon('external')}</a></div>`;}
@@ -108,12 +116,20 @@
     else content=`<section class="center-feature"><span class="eyebrow">YONSEI UNIVERSITY</span><h2>C2 Grid Hub</h2><p>AI·SW HVDC Integrated Power System Innovation Research Center</p><a class="button" href="${e(D.hub)}" target="_blank" rel="noopener noreferrer">Visit C2 Grid Hub ${icon('external')}</a></section>`;
     return `${pageHeading('Research','RESEARCH & COLLABORATION','')}<section class="content-section"><div class="container">${researchNav(view)}${content}</div></section>`;
   }
+  function currentPapers() {return state.pubType==='conference'?conferencePapers:D.publications;}
   function publicationsPage(query) {
-    state.pubType=query.get('type')==='patents'?'patents':'journals';
+    const type=query.get('type');
+    state.pubType=['conference','patents'].includes(type)?type:'journals';
     const patents=state.pubType==='patents';
-    const years=[...new Set(D.publications.map(p=>p.year))].sort((a,b)=>Number(b)-Number(a));
+    const years=[...new Set(currentPapers().map(p=>p.year))].sort((a,b)=>Number(b)-Number(a));
     const yearNavigation=`<div class="bibliography-navigation"><nav class="year-links" aria-label="Publication years">${years.map(y=>`<button data-jump-year="${e(y)}">${e(y)}</button>`).join('')}</nav><div class="mobile-year-picker"><label for="publication-year">Year</label><select id="publication-year" aria-label="Publication year">${years.map(y=>`<option value="${e(y)}">${e(y)}</option>`).join('')}</select></div><a class="inline-link" href="${e(D.scholar)}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div>`;
-    return `${pageHeading('Publications','JOURNAL ARTICLES & PATENTS','')}<section class="content-section"><div class="container"><nav class="publication-tabs" aria-label="Publication categories"><a href="#/publications" ${!patents?'aria-current="page"':''}>Journal Articles <span>${D.publications.length}</span></a><a href="#/publications?type=patents" ${patents?'aria-current="page"':''}>Patents <span>${D.patents.length}</span></a></nav>${patents?`<div class="filter-bar" id="patent-filters">${filterChips([{id:'all',name:'All Patents'},{id:'International',name:'International'},{id:'Domestic',name:'Domestic'}],state.patentScope,'data-patent-filter')}</div>`:yearNavigation}<div class="results-meta"><span id="paper-count" role="status" aria-live="polite"></span></div><div id="publication-results"></div></div></section>`;
+    const categories=[
+      ['journals','Journal Articles','#/publications',D.publications.length],
+      ['conference','Conference Papers','#/publications?type=conference',conferencePapers.length],
+      ['patents','Patents','#/publications?type=patents',D.patents.length]
+    ];
+    const tabs=categories.map(([category,label,href,count])=>`<a href="${href}" ${state.pubType===category?'aria-current="page"':''}>${label} <span>${count}</span></a>`).join('');
+    return `${pageHeading('Publications','','')}<section class="content-section"><div class="container"><nav class="publication-tabs" aria-label="Publication categories">${tabs}</nav>${patents?`<div class="filter-bar" id="patent-filters">${filterChips([{id:'all',name:'All Patents'},{id:'International',name:'International'},{id:'Domestic',name:'Domestic'}],state.patentScope,'data-patent-filter')}</div>`:yearNavigation}<div class="results-meta"><span id="paper-count" role="status" aria-live="polite"></span></div><div id="publication-results"></div></div></section>`;
   }
   function updatePublications() {
     const patents=state.pubType==='patents';
@@ -121,16 +137,21 @@
       const scope=(a.scope==='International'?0:1)-(b.scope==='International'?0:1);
       const aDate=Date.parse(a.date),bDate=Date.parse(b.date);
       return scope||(Number.isNaN(bDate)?-Infinity:bDate)-(Number.isNaN(aDate)?-Infinity:aDate)||0;
-    }):D.publications;
-    document.getElementById('paper-count').textContent=results.length+(patents?' patent records · October 2026 directory':' journal articles');
+    }):currentPapers();
+    const label=patents?'patent records · October 2026 directory':state.pubType==='conference'?'international conference papers':'journal articles';
+    document.getElementById('paper-count').textContent=`${results.length} ${label}`;
     document.getElementById('publication-results').innerHTML=patents?results.map(patentRow).join(''):[...new Set(results.map(p=>p.year))].sort((a,b)=>Number(b)-Number(a)).map(y=>`<section class="publication-year-group" aria-labelledby="year-${e(y)}"><h2 id="year-${e(y)}" tabindex="-1">${e(y)}</h2>${results.filter(p=>p.year===y).map(p=>publicationRow(p,true)).join('')}</section>`).join('');
   }
   function patentRow(p) {
     return `<article class="patent-row"><div class="patent-meta"><span>${e(p.scope)}${p.country?' · '+e(p.country):''}</span><span>${e(p.date||'Date not listed')}</span></div><h2 lang="${langFor(p.name)}">${e(p.name)}</h2><p class="patent-number">${e(p.number||'Number not listed')}${p.procedure?' · '+e(p.procedure):''}</p><p class="patent-inventors" lang="${langFor(p.inventors)}">${e(p.inventors)}</p><button class="citation-button" data-copy-patent="${e(p.id)}" aria-label="Copy patent record for ${e(p.name)}">Copy Record</button></article>`;
   }
   function paperDetail(id) {
-    const p=D.publications.find(x=>x.id===id);if(!p)return notFound();
-    return `${pageHeading(p.name,'JOURNAL ARTICLE','',{long:true,parent:{name:'Publications',href:'#/publications'}})}<section class="content-section"><div class="container article-width"><dl class="paper-metadata"><dt>Authors</dt><dd>${e(p.authors)}</dd><dt>Publication</dt><dd>${e(bibliography(p))}</dd></dl><div class="detail-section"><h2>Citation</h2><p class="citation-text" lang="${langFor(p.citation)}">${e(p.citation)}</p></div><div class="detail-action-row"><a class="button" href="${e(scholarLink(p))}" target="_blank" rel="noopener noreferrer">${p.scholarURL?'Google Scholar':'Search on Google Scholar'} ${icon('external')}</a><button class="button secondary" data-copy-citation="${e(p.id)}">Copy Citation ${icon('layers')}</button></div><div class="article-back">${textLink('#/publications','Back to Publications')}</div></div></section>`;
+    const p=paperById(id);if(!p)return notFound();
+    const isConference=p.kind==='Conference Paper';
+    const parent=isConference?{name:'Publications',href:'#/publications?type=conference'}:{name:'Publications',href:'#/publications'};
+    const link=publicationLink(p);
+    const authors=p.authors?`<dt>Authors</dt><dd>${e(p.authors)}</dd>`:'';
+    return `${pageHeading(p.name,isConference?'CONFERENCE PAPER':'JOURNAL ARTICLE','',{long:true,parent})}<section class="content-section"><div class="container article-width"><dl class="paper-metadata">${authors}<dt>${isConference?'Conference':'Publication'}</dt><dd>${e(bibliography(p))}</dd></dl><div class="detail-section"><h2>Citation</h2><p class="citation-text" lang="${langFor(p.citation)}">${e(p.citation)}</p></div><div class="detail-action-row"><a class="button" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)} ${icon('external')}</a><button class="button secondary" data-copy-citation="${e(p.id)}">Copy Citation ${icon('layers')}</button></div><div class="article-back">${textLink(parent.href,isConference?'Back to Conference Papers':'Back to Publications')}</div></div></section>`;
   }
   function professorLinks(p) {
     return '<div class="professor-links">'+[['CV',p.cv],['Google Scholar',p.scholar]].filter(([,url])=>mediaURL(url)).map(([label,url])=>`<a class="inline-link" href="${e(mediaURL(url))}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')+'</div>';
@@ -209,7 +230,7 @@
       if(id){location.replace('#/research?area='+encodeURIComponent(id));return;}
       html=researchPage(query);title='Research';
     }
-    else if(section==='publications'){html=id?paperDetail(id):publicationsPage(query);title=id?(D.publications.find(p=>p.id===id)?.name||'Publications'):'Publications';}
+    else if(section==='publications'){html=id?paperDetail(id):publicationsPage(query);title=id?(paperById(id)?.name||'Publications'):'Publications';}
     else if(section==='people'){location.replace('#/team'+(id?'/'+encodeURIComponent(id):''));return;}
     else if(section==='team'){html=id?personDetail(id):peoplePage(query);title=id?(D.people.find(p=>p.id===id)?.name||'Team'):'Team';}
     else if(section==='join'){location.replace('#/contact');return;}
@@ -255,7 +276,7 @@
     if(target.dataset.personFilter){state.people=target.dataset.personFilter;document.getElementById('people-results').innerHTML=filteredPeople();updateChipSelection('#people-filters',state.people);updatePeopleStatus();}
     if(target.hasAttribute('data-open-video'))openVideo(target);
     if(target.hasAttribute('data-close-video'))closeVideo();
-    if(target.dataset.copyCitation){const p=D.publications.find(x=>x.id===target.dataset.copyCitation);if(p)copyText(p.citation);}
+    if(target.dataset.copyCitation){const p=paperById(target.dataset.copyCitation);if(p)copyText(p.citation);}
     if(target.dataset.copyPatent){const p=D.patents.find(x=>x.id===target.dataset.copyPatent);if(p)copyText(p.citation);}
     if(target.matches('.mobile-nav a'))closeMenu();
   });

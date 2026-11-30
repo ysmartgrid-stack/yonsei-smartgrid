@@ -5,7 +5,7 @@ const file = path.resolve(__dirname, '../dist/data.js');
 const raw = fs.readFileSync(file, 'utf8');
 const data = JSON.parse(raw.split('window.LAB_DATA = ')[1].replace(/;\s*$/, ''));
 const checked = data.projectsSource.checked;
-const used = ['introductionVideo','scholar','hub','areas','research','researchTopics','projects','completedProjects','collaborators','currentPhdStudents','people','publications','patents'];
+const used = ['introductionVideo','scholar','hub','areas','research','researchTopics','projects','completedProjects','collaborators','currentPhdStudents','people','publications','conferencePapers','patents'];
 const publicData = Object.fromEntries(used.map(key => [key, data[key]]));
 function clean(value) {
   if (!value || typeof value !== 'object') return;
