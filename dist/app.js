@@ -61,8 +61,9 @@
   function pageHeading(title,label,description,options={}) {
     const theme={Research:'research',Publications:'publications',Team:'team',Contact:'contact'}[options.parent?.name||title]||'';
     const current=options.long?'Article':title;
+    const headingLabel = label ? `<span class="eyebrow">${e(label)}</span>` : '';
     const trail=`<li><a href="#/">Home</a></li>${options.parent?`<li><a href="${e(options.parent.href)}">${e(options.parent.name)}</a></li>`:''}<li aria-current="page" lang="${langFor(current)}">${e(current)}</li>`;
-    return `<section class="page-heading ${theme?'heading-'+theme:''} ${options.long?'long-title':''}"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${trail}</ol></nav><span class="eyebrow">${e(label)}</span><h1 lang="${langFor(title)}">${e(title)}</h1>${description?`<p lang="${langFor(description)}">${e(description)}</p>`:''}</div></section>`;
+    return `<section class="page-heading ${theme?'heading-'+theme:''} ${options.long?'long-title':''}"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${trail}</ol></nav>${headingLabel}<h1 lang="${langFor(title)}">${e(title)}</h1>${description?`<p lang="${langFor(description)}">${e(description)}</p>`:''}</div></section>`;
   }
   function areaLinks() {
     return D.areas.map(a=>{
@@ -77,7 +78,20 @@
   function researchOverview() {
     return `<div class="research-topics">${D.research.map(researchCard).join('')}</div><details class="research-topic-list additional-topics"><summary>More research topics</summary><ul lang="en">${D.researchTopics.map(t=>`<li>${e(t)}</li>`).join('')}</ul></details>`;
   }
-  function bibliography(p) {return [p.conference??p.journal,p.earlyAccess?'Early Access':'',p.volume?`Vol. ${p.volume}`:'',p.issue?`No. ${p.issue}`:'',p.pages,p.paperNumber,p.month?new Date(2000,p.month-1,1).toLocaleString('en',{month:'short'}):'',p.year].filter(Boolean).join(' · ');}
+  function bibliographyHTML(p) {
+    const month = p.month ? new Date(2000,p.month-1,1).toLocaleString('en',{month:'short'}) : '';
+    const reference = [
+      p.conference ?? p.journal,
+      p.earlyAccess ? 'Early Access' : '',
+      p.volume ? `Vol. ${p.volume}` : '',
+      p.issue ? `No. ${p.issue}` : '',
+      p.pages,
+      p.paperNumber,
+      month,
+      p.year
+    ].filter(Boolean).join(' · ');
+    return e(reference).replace(/\b\d+[ \t]*[-–][ \t]*\d+\b/g, '<span class="page-range">$&</span>');
+  }
   function scholarLink(p) {return p.scholarURL || 'https://scholar.google.com/scholar?q='+encodeURIComponent(p.name);}
   function publicationLink(p) {
     const record = mediaURL(p.recordURL);
@@ -86,7 +100,7 @@
   function publicationRow(p,full=false) {
     const link = publicationLink(p);
     const authors = p.authors ? `<p class="authors" lang="${langFor(p.authors)}">${e(p.authors)}</p>` : '';
-    return `<div class="publication-row ${full?'full-publication':''}"><span class="paper-year">${e(p.year)}</span><div class="publication-content"><a class="paper-title" href="#/publications/${e(p.id)}"><h3 lang="${langFor(p.name)}">${e(p.name)}</h3>${icon('arrow','class="row-arrow"')}</a>${authors}<p class="journal">${e(bibliography(p))}</p>${full?`<div class="publication-bottom"><a class="inline-link" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)} ↗</a><button class="citation-button" data-copy-citation="${e(p.id)}" aria-label="Copy citation for ${e(p.name)}">Copy Citation</button></div>`:''}</div></div>`;
+    return `<div class="publication-row ${full?'full-publication':''}"><span class="paper-year">${e(p.year)}</span><div class="publication-content"><a class="paper-title" href="#/publications/${e(p.id)}"><h3 lang="${langFor(p.name)}">${e(p.name)}</h3>${icon('arrow','class="row-arrow"')}</a>${authors}<p class="journal">${bibliographyHTML(p)}</p>${full?`<div class="publication-bottom"><a class="inline-link" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)} ↗</a><button class="citation-button" data-copy-citation="${e(p.id)}" aria-label="Copy citation for ${e(p.name)}">Copy Citation</button></div>`:''}</div></div>`;
   }
 
   function hubLink() {return `<div class="hub-link"><div><span class="eyebrow">RESEARCH CENTER</span><h2>C2 Grid Hub</h2></div><a class="text-link" href="${e(D.hub)}" target="_blank" rel="noopener noreferrer">Visit Website ${icon('external')}</a></div>`;}
@@ -129,7 +143,7 @@
       ['patents','Patents','#/publications?type=patents',D.patents.length]
     ];
     const tabs=categories.map(([category,label,href,count])=>`<a href="${href}" ${state.pubType===category?'aria-current="page"':''}>${label} <span>${count}</span></a>`).join('');
-    return `${pageHeading('Publications','','')}<section class="content-section"><div class="container"><nav class="publication-tabs" aria-label="Publication categories">${tabs}</nav>${patents?`<div class="filter-bar" id="patent-filters">${filterChips([{id:'all',name:'All Patents'},{id:'International',name:'International'},{id:'Domestic',name:'Domestic'}],state.patentScope,'data-patent-filter')}</div>`:yearNavigation}<div class="results-meta"><span id="paper-count" role="status" aria-live="polite"></span></div><div id="publication-results"></div></div></section>`;
+    return `${pageHeading('Publications','PAPERS & PATENTS','')}<section class="content-section"><div class="container"><nav class="publication-tabs" aria-label="Publication categories">${tabs}</nav>${patents?`<div class="filter-bar" id="patent-filters">${filterChips([{id:'all',name:'All Patents'},{id:'International',name:'International'},{id:'Domestic',name:'Domestic'}],state.patentScope,'data-patent-filter')}</div>`:yearNavigation}<div class="results-meta"><span id="paper-count" role="status" aria-live="polite"></span></div><div id="publication-results"></div></div></section>`;
   }
   function updatePublications() {
     const patents=state.pubType==='patents';
@@ -152,7 +166,7 @@
     const link=publicationLink(p);
     const corrigendum=mediaURL(p.corrigendumURL);
     const authors=p.authors?`<dt>Authors</dt><dd>${e(p.authors)}</dd>`:'';
-    return `${pageHeading(p.name,isConference?'CONFERENCE PAPER':'JOURNAL ARTICLE','',{long:true,parent})}<section class="content-section"><div class="container article-width"><dl class="paper-metadata">${authors}<dt>${isConference?'Conference':'Publication'}</dt><dd>${e(bibliography(p))}</dd></dl><div class="detail-section"><h2>Citation</h2><p class="citation-text" lang="${langFor(p.citation)}">${e(p.citation)}</p></div><div class="detail-action-row"><a class="button" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)} ${icon('external')}</a><button class="button secondary" data-copy-citation="${e(p.id)}">Copy Citation ${icon('layers')}</button></div>${corrigendum?`<p><a class="inline-link" href="${e(corrigendum)}" target="_blank" rel="noopener noreferrer">Corrigendum ${icon('external')}</a></p>`:''}<div class="article-back">${textLink(parent.href,isConference?'Back to Conference Papers':'Back to Publications')}</div></div></section>`;
+    return `${pageHeading(p.name,isConference?'CONFERENCE PAPER':'JOURNAL ARTICLE','',{long:true,parent})}<section class="content-section"><div class="container article-width"><dl class="paper-metadata">${authors}<dt>${isConference?'Conference':'Publication'}</dt><dd>${bibliographyHTML(p)}</dd></dl><div class="detail-section"><h2>Citation</h2><p class="citation-text" lang="${langFor(p.citation)}">${e(p.citation)}</p></div><div class="detail-action-row"><a class="button" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)} ${icon('external')}</a><button class="button secondary" data-copy-citation="${e(p.id)}">Copy Citation ${icon('layers')}</button></div>${corrigendum?`<p><a class="inline-link" href="${e(corrigendum)}" target="_blank" rel="noopener noreferrer">Corrigendum ${icon('external')}</a></p>`:''}<div class="article-back">${textLink(parent.href,isConference?'Back to Conference Papers':'Back to Publications')}</div></div></section>`;
   }
   function professorLinks(p) {
     return '<div class="professor-links">'+[['CV',p.cv],['Google Scholar',p.scholar]].filter(([,url])=>mediaURL(url)).map(([label,url])=>`<a class="inline-link" href="${e(mediaURL(url))}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')+'</div>';
