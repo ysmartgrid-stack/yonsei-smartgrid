@@ -21,7 +21,7 @@ const professor = data.people.find(person => person.role === 'Professor');
 if (professor?.cv !== './assets/documents/kyeon-hur-cv-2026.pdf') throw new Error('Professor CV link is missing');
 const cv = fs.readFileSync(path.join(root, 'assets/documents/kyeon-hur-cv-2026.pdf'));
 if (cv.subarray(0, 5).toString() !== '%PDF-') throw new Error('Professor CV is not a PDF');
-for (const file of ['app.js', 'data.js']) execFileSync(process.execPath, ['--check', path.join(root, file)], {stdio:'inherit'});
+for (const file of ['app.js', 'data.js', 'project-labels.js']) execFileSync(process.execPath, ['--check', path.join(root, file)], {stdio:'inherit'});
 const assets = new Set();
 for (const file of ['index.html', 'styles.css', 'typography.css', 'app.js', 'data.js']) {
   const text = fs.readFileSync(path.join(root, file), 'utf8');
@@ -31,7 +31,7 @@ for (const asset of assets) {
   const target = path.resolve(root, asset);
   if (!target.startsWith(root + path.sep) || !fs.statSync(target).isFile()) throw new Error('Missing local asset: ' + asset);
 }
-for (const file of ['index.html', 'styles.css', 'typography.css', 'app.js', 'data.js', '.nojekyll']) {
+for (const file of ['index.html', 'styles.css', 'typography.css', 'app.js', 'data.js', 'project-labels.js', '.nojekyll']) {
   if (!fs.statSync(path.join(root, file)).isFile()) throw new Error('Missing entry: ' + file);
 }
 console.log(`Website checks passed: JavaScript syntax, entry files, and ${assets.size} local assets.`);

@@ -76,7 +76,8 @@
   --text-paper:20px;
   --focus-light:#175c8e;
   --focus-dark:#fff;
-  --header-offset:107px;
+  --utility-bar-height:32px;
+  --header-offset:calc(107px + var(--utility-bar-height));
   --space-section:80px
 }
 body {
@@ -90,6 +91,42 @@ body {
 .desktop-nav {
   font-size:var(--text-nav);
   gap:28px
+}
+.project-language {
+  display:flex;
+  flex:none;
+  margin-left:auto;
+  gap:2px;
+}
+.project-language button {
+  border:0;
+  border-radius:4px;
+  background:transparent;
+  color:#dce9f3;
+  min-width:30px;
+  min-height:24px;
+  padding:0 8px;
+  white-space:nowrap;
+  font-family:inherit;
+  font-size:.75rem;
+  font-weight:650;
+  line-height:1.2;
+  cursor:pointer;
+}
+.project-language button:hover {
+  background:#194a72;
+  color:#fff;
+}
+.project-language button[aria-pressed="true"] {
+  background:#e8f2fa;
+  color:var(--navy-deep);
+}
+.university-bar .project-language button:focus-visible {
+  outline:2px solid #b5ddf8;
+  outline-offset:1px;
+}
+.project-list {
+  overflow-anchor:none;
 }
 .mobile-nav a {
   font-size:var(--text-nav)
@@ -335,7 +372,8 @@ body {
 }
 @media(max-width:760px) {
   :root {
-    --header-offset:84px;
+    --utility-bar-height:28px;
+    --header-offset:calc(84px + var(--utility-bar-height));
     --text-body:1.0625rem;
     --text-meta:.9375rem;
     --text-breadcrumb:1rem;
@@ -736,6 +774,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .university-bar {
   font-size:var(--text-utility);
   letter-spacing:.075em
+}
+.university-bar .utility-inner {
+  min-height:var(--utility-bar-height);
+  gap:12px;
+  line-height:1.2;
 }
 /* Home affiliation and video introduction. */
 

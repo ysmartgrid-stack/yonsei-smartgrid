@@ -6,6 +6,14 @@
   const area = id => D.areas.find(item => item.id === id);
   const conferencePapers = D.conferencePapers ?? [];
   const paperById = id => D.publications.find(paper => paper.id === id) ?? conferencePapers.find(paper => paper.id === id);
+  const projectLanguageStorage = 'sgl-project-language';
+  const projectLanguageButtons = document.querySelectorAll('[data-project-language]');
+  let projectLanguage = 'en';
+  try {
+    if (localStorage.getItem(projectLanguageStorage) === 'ko') projectLanguage = 'ko';
+  } catch {
+    // Keep the default when browser storage is unavailable.
+  }
   const state = {research:'all',people:'all',pubType:'journals',patentScope:'all'};
   const iconPaths = {
     gfm:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 17 18 7M2 8h4m12 8h4M9 7c1-3 2 3 3 0m0 10h3"/>',
@@ -115,8 +123,46 @@
     return item.url?`<a class="collaborator-external" href="${e(item.url)}" target="_blank" rel="noopener noreferrer"><span>${e(item.name)}</span>${icon('external')}</a>`:e(item.name);
   }
   function collaboratorsContent() {return `<p class="content-reference">Collaboration directory · October 2026. Affiliations are recorded affiliations.</p><div class="collaborator-groups">${D.collaborators.map(group=>group.layout==='directory'?`<section class="collaborator-directory"><h2>${e(group.name)}</h2><table><thead><tr><th scope="col">Name</th><th scope="col">Affiliation</th></tr></thead><tbody>${group.items.map(item=>`<tr><th scope="row">${e(item.name)}</th><td>${e(item.affiliation)}</td></tr>`).join('')}</tbody></table></section>`:`<section><h2>${e(group.name)}</h2><ul>${group.items.map(item=>`<li>${collaboratorEntry(item)}</li>`).join('')}</ul></section>`).join('')}</div>`;}
+  const projectLabels = new Map((window.LAB_PROJECT_LABELS ?? []).map(label =>
+    [JSON.stringify([label.originalName, label.originalSponsor]), label]));
+  function projectText(project, field) {
+    const labels = projectLabels.get(JSON.stringify([project.name, project.sponsor]));
+    if (projectLanguage === 'ko' && labels?.[field + 'Ko']) return labels[field + 'Ko'];
+    return labels?.[field] || project[field];
+  }
   function projectList(items) {
-    return `<ul class="project-list">${items.map(p=>`<li><h3 lang="${langFor(p.name)}">${e(p.name)}</h3><p lang="${langFor(p.sponsor)}">${e(p.sponsor)}</p></li>`).join('')}</ul>`;
+    return '<ul class="project-list">' + items.map(project => {
+      const title = projectText(project, 'name');
+      const sponsor = projectText(project, 'sponsor');
+      return '<li><h3 lang="' + langFor(title) + '">' + e(title) + '</h3><p lang="' + langFor(sponsor) + '">' + e(sponsor) + '</p></li>';
+    }).join('') + '</ul>';
+  }
+  function updateProjectLanguageButtons() {
+    projectLanguageButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.projectLanguage === projectLanguage));
+    });
+  }
+  function changeProjectLanguage(language) {
+    projectLanguage = language;
+    updateProjectLanguageButtons();
+    try {
+      localStorage.setItem(projectLanguageStorage, language);
+    } catch {
+      // Changing the displayed labels does not require storage.
+    }
+    for (const [kind, records] of [['active', D.projects], ['completed', D.completedProjects]]) {
+      const section = main.querySelector('[data-project-kind="' + kind + '"]');
+      if (!section) continue;
+      section.querySelectorAll('.project-list li').forEach((row, index) => {
+        for (const [selector, field] of [['h3', 'name'], ['p', 'sponsor']]) {
+          const element = row.querySelector(selector);
+          const value = projectText(records[index], field);
+          element.textContent = value;
+          element.lang = langFor(value);
+        }
+      });
+    }
+    updateBackToTop();
   }
   function projectsContent() {
     return `<p class="content-reference">Project status as listed on <time datetime="${e(D.projectsSource.checked)}">${e(displayDate(D.projectsSource.checked))}</time>.</p><section class="project-section research-projects" data-project-kind="active"><h2>Active Projects <span>${D.projects.length}</span></h2>${projectList(D.projects)}</section><section class="project-section" data-project-kind="completed"><h2>Completed Projects <span>${D.completedProjects.length}</span></h2>${projectList(D.completedProjects)}</section>`;
@@ -303,6 +349,10 @@
   window.addEventListener('hashchange',()=>render());
   document.getElementById('copyright-year').textContent=new Date().getFullYear();
   document.getElementById('video-dialog').addEventListener('close',resetVideo);
+  projectLanguageButtons.forEach(button => {
+    button.addEventListener('click', () => changeProjectLanguage(button.dataset.projectLanguage));
+  });
+  updateProjectLanguageButtons();
   document.getElementById('video-dialog').addEventListener('click',event=>{if(event.target===event.currentTarget)closeVideo();});
   render(true);
 })();
