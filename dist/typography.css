@@ -585,6 +585,10 @@ body {
 .admission-copy {
   margin:0 0 24px
 }
+[data-contact-content][lang="ko"] .admission-copy p {
+  word-break:keep-all;
+  text-wrap:pretty
+}
 .inquiry-address,.contact-address {
   text-decoration:underline;
   text-underline-offset:5px;
