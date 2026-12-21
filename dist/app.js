@@ -6,11 +6,11 @@
   const area = id => D.areas.find(item => item.id === id);
   const conferencePapers = D.conferencePapers ?? [];
   const paperById = id => D.publications.find(paper => paper.id === id) ?? conferencePapers.find(paper => paper.id === id);
-  const projectLanguageStorage = 'sgl-project-language';
-  const projectLanguageButtons = document.querySelectorAll('[data-project-language]');
-  let projectLanguage = 'en';
+  const siteLanguageStorage = 'sgl-project-language';
+  const siteLanguageButtons = document.querySelectorAll('[data-project-language]');
+  let siteLanguage = 'en';
   try {
-    if (localStorage.getItem(projectLanguageStorage) === 'ko') projectLanguage = 'ko';
+    if (localStorage.getItem(siteLanguageStorage) === 'ko') siteLanguage = 'ko';
   } catch {
     // Keep the default when browser storage is unavailable.
   }
@@ -127,7 +127,7 @@
     [JSON.stringify([label.originalName, label.originalSponsor]), label]));
   function projectText(project, field) {
     const labels = projectLabels.get(JSON.stringify([project.name, project.sponsor]));
-    if (projectLanguage === 'ko' && labels?.[field + 'Ko']) return labels[field + 'Ko'];
+    if (siteLanguage === 'ko' && labels?.[field + 'Ko']) return labels[field + 'Ko'];
     return labels?.[field] || project[field];
   }
   function projectList(items) {
@@ -137,16 +137,16 @@
       return '<li><h3 lang="' + langFor(title) + '">' + e(title) + '</h3><p lang="' + langFor(sponsor) + '">' + e(sponsor) + '</p></li>';
     }).join('') + '</ul>';
   }
-  function updateProjectLanguageButtons() {
-    projectLanguageButtons.forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.projectLanguage === projectLanguage));
+  function updateSiteLanguageButtons() {
+    siteLanguageButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.projectLanguage === siteLanguage));
     });
   }
-  function changeProjectLanguage(language) {
-    projectLanguage = language;
-    updateProjectLanguageButtons();
+  function changeSiteLanguage(language) {
+    siteLanguage = language;
+    updateSiteLanguageButtons();
     try {
-      localStorage.setItem(projectLanguageStorage, language);
+      localStorage.setItem(siteLanguageStorage, language);
     } catch {
       // Changing the displayed labels does not require storage.
     }
@@ -161,6 +161,11 @@
           element.lang = langFor(value);
         }
       });
+    }
+    const contact = main.querySelector('[data-contact-content]');
+    if (contact) {
+      contact.lang = siteLanguage;
+      contact.innerHTML = contactContent();
     }
     updateBackToTop();
   }
@@ -245,8 +250,75 @@
 
 
 
-  function mapLinks(query,label) {const q=encodeURIComponent(query);return `<nav class="map-links" aria-label="Maps for ${e(label)}"><a href="https://www.google.com/maps/search/?api=1&amp;query=${q}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a><a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener noreferrer">Naver Map ↗</a><a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener noreferrer">Kakao Map ↗</a></nav>`;}
-  function contactPage() {return `${pageHeading('Contact','YONSEI UNIVERSITY · SINCHON','')}<section class="content-section"><div class="container"><section class="inquiries"><div><h2>Admissions &amp; Inquiries</h2><div class="inquiry-copy admission-copy"><p>For information about undergraduate internships and admission to our M.S., Ph.D., or combined M.S.–Ph.D. programs, please contact Professor Kyeon Hur by email.</p></div><a class="inquiry-address" href="mailto:khur@yonsei.ac.kr">khur@yonsei.ac.kr</a></div></section><div class="location-intro"><h2>Location</h2><p>Yonsei University, Sinchon Campus<br>50 Yonsei-ro, Seodaemun-gu, Seoul 03722, Korea</p></div><div class="location-grid"><article class="location-card"><h3>Engineering Research Park</h3><dl><dt>Laboratory</dt><dd>Room 246C</dd><dt>Telephone</dt><dd><a href="tel:+82221238396">+82-2-2123-8396</a></dd></dl>${mapLinks('연세대학교 공학원', 'Engineering Research Park')}</article><article class="location-card"><h3>Engineering Building 3</h3><dl><dt>Laboratory</dt><dd>Room C129</dd><dt>Professor’s Office</dt><dd>Room C125</dd><dt>Telephone</dt><dd><a href="tel:+82221237436">+82-2-2123-7436</a></dd></dl>${mapLinks('연세대학교 제3공학관', 'Engineering Building 3')}</article></div></div></section>`;}
+  const contactCopy = {
+    en: {
+      inquiries: 'Admissions & Inquiries',
+      introduction: 'For information about undergraduate internships and admission to our M.S., Ph.D., or combined M.S.–Ph.D. programs, please contact Professor Kyeon Hur by email.',
+      location: 'Location',
+      campus: 'Yonsei University, Sinchon Campus',
+      address: '50 Yonsei-ro, Seodaemun-gu, Seoul 03722, Korea',
+      lab: 'Laboratory',
+      office: 'Professor’s Office',
+      telephone: 'Telephone',
+      room: number => 'Room ' + number,
+      maps: name => 'Maps for ' + name,
+      google: 'Google Maps',
+      naver: 'Naver Map',
+      kakao: 'Kakao Map',
+    },
+    ko: {
+      inquiries: '학부연구생·대학원 입학 문의',
+      introduction: '학부연구생 참여나 석사·박사·석박사 통합과정 입학에 관심이 있으시면 아래의 이메일로 문의해 주세요.',
+      location: '오시는 길',
+      campus: '연세대학교 신촌캠퍼스',
+      address: '(03722) 서울특별시 서대문구 연세로 50',
+      lab: '연구실',
+      office: '교수 사무실',
+      telephone: '전화',
+      room: number => number + '호',
+      maps: name => name + ' 지도',
+      google: '구글 지도',
+      naver: '네이버 지도',
+      kakao: '카카오맵',
+    },
+  };
+  const contactLocations = [
+    { name: { en: 'Engineering Research Park', ko: '공학원' }, lab: '246C', phone: '+82-2-2123-8396' },
+    { name: { en: 'Engineering Building 3', ko: '제3공학관' }, lab: 'C129', office: 'C125', phone: '+82-2-2123-7436' },
+  ];
+  function mapLinks(query, label, copy) {
+    const q = encodeURIComponent(query);
+    return `<nav class="map-links" aria-label="${e(copy.maps(label))}"><a href="https://www.google.com/maps/search/?api=1&amp;query=${q}" target="_blank" rel="noopener noreferrer">${e(copy.google)} ↗</a><a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener noreferrer">${e(copy.naver)} ↗</a><a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener noreferrer">${e(copy.kakao)} ↗</a></nav>`;
+  }
+  function contactContent() {
+    const copy = contactCopy[siteLanguage];
+    const locations = contactLocations.map(location => {
+      const name = location.name[siteLanguage];
+      const office = location.office ? `<dt>${e(copy.office)}</dt><dd>${e(copy.room(location.office))}</dd>` : '';
+      return `<article class="location-card">
+        <h3>${e(name)}</h3>
+        <dl>
+          <dt>${e(copy.lab)}</dt><dd>${e(copy.room(location.lab))}</dd>
+          ${office}
+          <dt>${e(copy.telephone)}</dt><dd><a href="tel:${location.phone.replaceAll('-', '')}">${e(location.phone)}</a></dd>
+        </dl>
+        ${mapLinks('연세대학교 ' + location.name.ko, name, copy)}
+      </article>`;
+    }).join('');
+    return `<div class="container">
+      <section class="inquiries"><div>
+        <h2>${e(copy.inquiries)}</h2>
+        <div class="inquiry-copy admission-copy"><p>${e(copy.introduction)}</p></div>
+        <a class="inquiry-address" href="mailto:khur@yonsei.ac.kr">khur@yonsei.ac.kr</a>
+      </div></section>
+      <div class="location-intro"><h2>${e(copy.location)}</h2><p>${e(copy.campus)}<br>${e(copy.address)}</p></div>
+      <div class="location-grid">${locations}</div>
+    </div>`;
+  }
+  function contactPage() {
+    return pageHeading('Contact', 'YONSEI UNIVERSITY · SINCHON', '')
+      + `<section class="content-section" data-contact-content lang="${siteLanguage}">${contactContent()}</section>`;
+  }
   function notFound() {return `${pageHeading('Page not found','PAGE NOT FOUND','Please check the address or return to the home page.')}<section class="content-section"><div class="container"><a class="button" href="#/">Back to Home ${icon('arrow')}</a></div></section>`;}
   function langFor(value) {return /[가-힣]/.test(String(value||''))?'ko':'en';}
   function displayDate(value) {
@@ -349,10 +421,10 @@
   window.addEventListener('hashchange',()=>render());
   document.getElementById('copyright-year').textContent=new Date().getFullYear();
   document.getElementById('video-dialog').addEventListener('close',resetVideo);
-  projectLanguageButtons.forEach(button => {
-    button.addEventListener('click', () => changeProjectLanguage(button.dataset.projectLanguage));
+  siteLanguageButtons.forEach(button => {
+    button.addEventListener('click', () => changeSiteLanguage(button.dataset.projectLanguage));
   });
-  updateProjectLanguageButtons();
+  updateSiteLanguageButtons();
   document.getElementById('video-dialog').addEventListener('click',event=>{if(event.target===event.currentTarget)closeVideo();});
   render(true);
 })();
