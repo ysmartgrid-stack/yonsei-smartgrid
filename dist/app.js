@@ -15,6 +15,29 @@
     // Keep the default when browser storage is unavailable.
   }
   const state = {research:'all',people:'all',pubType:'journals',patentScope:'all'};
+  const interfaceCopyKo = window.LAB_INTERFACE_COPY_KO ?? {};
+  function uiCopy(key, english) {
+    return siteLanguage === 'ko' ? interfaceCopyKo[key] ?? english : english;
+  }
+  function uiCopyLanguage(key) {
+    return siteLanguage === 'ko' && Object.hasOwn(interfaceCopyKo, key) ? 'ko' : 'en';
+  }
+  function uiSpan(key, english) {
+    return `<span data-ui-copy="${e(key)}" data-ui-en="${e(english)}" lang="${uiCopyLanguage(key)}">${e(uiCopy(key, english))}</span>`;
+  }
+  function uiAria(key, english) {
+    return `data-ui-aria="${e(key)}" data-ui-en="${e(english)}" aria-label="${e(uiCopy(key, english))}"`;
+  }
+  function refreshInterfaceCopy() {
+    document.querySelectorAll('[data-ui-copy]').forEach(element => {
+      const {uiCopy: key, uiEn: english} = element.dataset;
+      element.textContent = uiCopy(key, english);
+      element.lang = uiCopyLanguage(key);
+    });
+    document.querySelectorAll('[data-ui-aria]').forEach(element => {
+      element.setAttribute('aria-label', uiCopy(element.dataset.uiAria, element.dataset.uiEn));
+    });
+  }
   const iconPaths = {
     gfm:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 17 18 7M2 8h4m12 8h4M9 7c1-3 2 3 3 0m0 10h3"/>',
     hvdc:'<rect x="2" y="7" width="5" height="10" rx="1"/><rect x="17" y="7" width="5" height="10" rx="1"/><path d="M7 10h10M7 14h10M3.5 12l2-3m13 6 2-3M4.5 4v3m15-3v3M4.5 17v3m15-3v3"/>',
@@ -64,7 +87,7 @@
     const photo = mediaURL(p?.photo);
     return photo ? `<img class="portrait professor-photo" src="${e(photo)}" width="400" height="560" decoding="async" alt="${e(p.name)}, Professor">` : '<div class="portrait professor-placeholder"><span>PROFESSOR</span><small>Photo coming soon</small></div>';
   }
-  function textLink(href,label) {return `<a class="text-link" href="${e(href)}">${e(label)} ${icon('arrow')}</a>`;}
+  function textLink(href,label,copyKey) {return `<a class="text-link" href="${e(href)}">${copyKey ? uiSpan(copyKey,label) : e(label)} ${icon('arrow')}</a>`;}
   function sectionTitle(title,eyebrow,link='',label='View All') {return `<div class="section-top"><div><span class="eyebrow">${e(eyebrow)}</span><h2>${e(title)}</h2></div>${link ? textLink(link,label):''}</div>`;}
   function pageHeading(title,label,description,options={}) {
     const theme={Research:'research',Publications:'publications',Team:'team',Contact:'contact'}[options.parent?.name||title]||'';
@@ -76,12 +99,12 @@
   function areaLinks() {
     return D.areas.map(a=>{
       const topic=D.research.find(r=>r.area===a.id);
-      return `<a class="area-item" href="#/research?area=${e(topic?.id||'')}">${icon(a.icon)}<h3>${e(a.english)}</h3><p>${e(a.description)}</p></a>`;
+      return `<a class="area-item" href="#/research?area=${e(topic?.id||'')}">${icon(a.icon)}<h3>${uiSpan('card-'+a.id+'-title',a.english)}</h3><p>${uiSpan('card-'+a.id+'-summary',a.description)}</p></a>`;
     }).join('');
   }
   function researchCard(r) {
     const papers=(r.papers||[]).map(id=>D.publications.find(p=>p.id===id)).filter(Boolean);
-    return `<section class="research-topic jump-target" id="${e(r.id)}" tabindex="-1"><div class="topic-heading">${icon(area(r.area).icon)}</div><h2>${e(r.name)}</h2><p>${e(r.description)}</p><ul lang="en">${r.topics.map(t=>`<li>${e(t)}</li>`).join('')}</ul>${papers.length?`<div class="related-publications"><h3>Related publication</h3>${papers.map(p=>`<div class="related-publication-item"><a href="#/publications/${e(p.id)}">${e(p.name)} ${icon('arrow')}</a></div>`).join('')}</div>`:''}</section>`;
+    return `<section class="research-topic jump-target" id="${e(r.id)}" tabindex="-1"><div class="topic-heading">${icon(area(r.area).icon)}</div><h2>${uiSpan('topic-'+r.area+'-title',r.name)}</h2><p>${uiSpan('topic-'+r.area+'-summary',r.description)}</p><ul lang="en">${r.topics.map(t=>`<li>${e(t)}</li>`).join('')}</ul>${papers.length?`<div class="related-publications"><h3>Related publication</h3>${papers.map(p=>`<div class="related-publication-item"><a href="#/publications/${e(p.id)}">${e(p.name)} ${icon('arrow')}</a></div>`).join('')}</div>`:''}</section>`;
   }
   function researchOverview() {
     return `<div class="research-topics">${D.research.map(researchCard).join('')}</div><details class="research-topic-list additional-topics"><summary>More research topics</summary><ul lang="en">${D.researchTopics.map(t=>`<li>${e(t)}</li>`).join('')}</ul></details>`;
@@ -112,17 +135,27 @@
   }
 
   function hubLink() {return `<div class="hub-link"><div><span class="eyebrow">RESEARCH CENTER</span><h2>C2 Grid Hub</h2></div><a class="text-link" href="${e(D.hub)}" target="_blank" rel="noopener noreferrer">Visit Website ${icon('external')}</a></div>`;}
-  function contactSummary() {return `<section class="home-contact"><div class="container home-contact-inner"><div class="home-contact-copy"><h2>Contact</h2><div class="inquiry-copy"><p>We welcome inquiries about undergraduate internships and M.S., Ph.D., and combined M.S.–Ph.D. programs.</p></div></div><div class="home-contact-links"><a class="contact-address" href="mailto:khur@yonsei.ac.kr">khur@yonsei.ac.kr</a>${textLink('#/contact','Contact Details')}</div></div></section>`;}
-  function homePage() {
-    return `<section class="hero"><div class="hero-grid-background" aria-hidden="true"></div><div class="container hero-inner"><div class="hero-copy"><span class="eyebrow">YONSEI UNIVERSITY</span><h1>Smart Grid<br><span>Laboratory</span></h1><p class="hero-affiliation">School of Electrical &amp; Electronic Engineering<br>Yonsei University</p><div class="hero-actions"><a class="button" href="#/research">Research ${icon('arrow')}</a><a class="button secondary" href="#/publications">Publications ${icon('arrow')}</a></div></div>${introductionVideo()}</div></section><section class="areas-section"><div class="container"><div class="section-top"><h2>Research Areas</h2>${textLink('#/research','View Research')}</div><div class="area-grid">${areaLinks()}</div>${hubLink()}</div></section><section class="section updates-section"><div class="container home-publications">${sectionTitle('Recent Publications','PUBLICATIONS','#/publications','View All Publications')}<div>${D.publications.slice(0,4).map(p=>publicationRow(p)).join('')}</div><a class="inline-link scholar-profile" href="${e(D.scholar)}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div></section>${contactSummary()}`;
+  function contactSummary() {
+    return `<section class="home-contact"><div class="container home-contact-inner">
+      <div class="home-contact-copy"><h2>${uiSpan('homeContact','Contact')}</h2>
+        <div class="inquiry-copy"><p>${uiSpan('homeInquiry','We welcome inquiries about undergraduate internships and M.S., Ph.D., and combined M.S.–Ph.D. programs.')}</p></div>
+      </div>
+      <div class="home-contact-links"><a class="contact-address" href="mailto:khur@yonsei.ac.kr">khur@yonsei.ac.kr</a>${textLink('#/contact','Contact Details','contactDetails')}</div>
+    </div></section>`;
   }
-  function filterChips(items,current,attribute) {return items.map(item=>`<button class="filter-chip ${current===item.id?'selected':''}" ${attribute}="${e(item.id)}" aria-pressed="${current===item.id}">${e(item.name)}</button>`).join('');}
-  function researchNav(view='areas') {return `<nav class="research-navigation" aria-label="Research sections">${[['areas','Research Areas'],['projects','Projects'],['collaborators','Collaborators'],['center','Research Center']].map(([id,label])=>`<a href="#/research?view=${id}" ${view===id?'aria-current="page"':''}>${label}</a>`).join('')}</nav>`;}
+  function homePage() {
+    return `<section class="hero"><div class="hero-grid-background" aria-hidden="true"></div><div class="container hero-inner"><div class="hero-copy"><span class="eyebrow">YONSEI UNIVERSITY</span><h1>Smart Grid<br><span>Laboratory</span></h1><p class="hero-affiliation">School of Electrical &amp; Electronic Engineering<br>Yonsei University</p><div class="hero-actions"><a class="button" href="#/research">Research ${icon('arrow')}</a><a class="button secondary" href="#/publications">Publications ${icon('arrow')}</a></div></div>${introductionVideo()}</div></section><section class="areas-section"><div class="container"><div class="section-top"><h2>${uiSpan('researchAreas','Research Areas')}</h2>${textLink('#/research','View Research','viewResearch')}</div><div class="area-grid">${areaLinks()}</div>${hubLink()}</div></section><section class="section updates-section"><div class="container home-publications">${sectionTitle('Recent Publications','PUBLICATIONS','#/publications','View All Publications')}<div>${D.publications.slice(0,4).map(p=>publicationRow(p)).join('')}</div><a class="inline-link scholar-profile" href="${e(D.scholar)}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div></section>${contactSummary()}`;
+  }
+  function filterChips(items,current,attribute) {return items.map(item=>`<button class="filter-chip ${current===item.id?'selected':''}" ${attribute}="${e(item.id)}" aria-pressed="${current===item.id}">${item.copyKey ? uiSpan(item.copyKey,item.name) : e(item.name)}</button>`).join('');}
+  function researchNav(view='areas') {
+    const tabs = [['areas','researchAreas','Research Areas'],['projects','projects','Projects'],['collaborators','collaborators','Collaborators'],['center','researchCenter','Research Center']];
+    return `<nav class="research-navigation" ${uiAria('researchNavigation','Research sections')}>${tabs.map(([id,key,label])=>`<a href="#/research?view=${id}" ${view===id?'aria-current="page"':''}>${uiSpan(key,label)}</a>`).join('')}</nav>`;
+  }
   function collaboratorEntry(item) {
     if(item.details)return `<details class="collaborator-detail"><summary><span>${e(item.name)}</span><small>Details</small></summary><div class="collaborator-detail-body">${item.details.map(section=>`<section><h3>${e(section.title)}</h3><ul>${section.items.map(text=>`<li lang="${langFor(text)}">${e(text)}</li>`).join('')}</ul></section>`).join('')}${item.detailLinks?.length?`<div class="collaborator-detail-links">${item.detailLinks.map(link=>`<a href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label||'Related Website')} ${icon('external')}</a>`).join('')}</div>`:''}</div></details>`;
     return item.url?`<a class="collaborator-external" href="${e(item.url)}" target="_blank" rel="noopener noreferrer"><span>${e(item.name)}</span>${icon('external')}</a>`:e(item.name);
   }
-  function collaboratorsContent() {return `<p class="content-reference">Collaboration directory · October 2026. Affiliations are recorded affiliations.</p><div class="collaborator-groups">${D.collaborators.map(group=>group.layout==='directory'?`<section class="collaborator-directory"><h2>${e(group.name)}</h2><table><thead><tr><th scope="col">Name</th><th scope="col">Affiliation</th></tr></thead><tbody>${group.items.map(item=>`<tr><th scope="row">${e(item.name)}</th><td>${e(item.affiliation)}</td></tr>`).join('')}</tbody></table></section>`:`<section><h2>${e(group.name)}</h2><ul>${group.items.map(item=>`<li>${collaboratorEntry(item)}</li>`).join('')}</ul></section>`).join('')}</div>`;}
+  function collaboratorsContent() {return `<div class="collaborator-groups">${D.collaborators.map(group=>group.layout==='directory'?`<section class="collaborator-directory"><h2>${e(group.name)}</h2><table><thead><tr><th scope="col">Name</th><th scope="col">Affiliation</th></tr></thead><tbody>${group.items.map(item=>`<tr><th scope="row">${e(item.name)}</th><td>${e(item.affiliation)}</td></tr>`).join('')}</tbody></table></section>`:`<section><h2>${e(group.name)}</h2><ul>${group.items.map(item=>`<li>${collaboratorEntry(item)}</li>`).join('')}</ul></section>`).join('')}</div>`;}
   const projectLabels = new Map((window.LAB_PROJECT_LABELS ?? []).map(label =>
     [JSON.stringify([label.originalName, label.originalSponsor]), label]));
   function projectText(project, field) {
@@ -167,10 +200,12 @@
       contact.lang = siteLanguage;
       contact.innerHTML = contactContent();
     }
+    refreshInterfaceCopy();
+    updatePeopleStatus();
     updateBackToTop();
   }
   function projectsContent() {
-    return `<p class="content-reference">Project status as listed on <time datetime="${e(D.projectsSource.checked)}">${e(displayDate(D.projectsSource.checked))}</time>.</p><section class="project-section research-projects" data-project-kind="active"><h2>Active Projects <span>${D.projects.length}</span></h2>${projectList(D.projects)}</section><section class="project-section" data-project-kind="completed"><h2>Completed Projects <span>${D.completedProjects.length}</span></h2>${projectList(D.completedProjects)}</section>`;
+    return `<section class="project-section research-projects" data-project-kind="active"><h2>${uiSpan('activeProjects','Active Projects')} <span>${D.projects.length}</span></h2>${projectList(D.projects)}</section><section class="project-section" data-project-kind="completed"><h2>${uiSpan('completedProjects','Completed Projects')} <span>${D.completedProjects.length}</span></h2>${projectList(D.completedProjects)}</section>`;
   }
   function researchPage(query) {
     const views=['areas','projects','collaborators','center'];const view=views.includes(query.get('view'))?query.get('view'):'areas';
@@ -189,12 +224,18 @@
     const years=[...new Set(currentPapers().map(p=>p.year))].sort((a,b)=>Number(b)-Number(a));
     const yearNavigation=`<div class="bibliography-navigation"><nav class="year-links" aria-label="Publication years">${years.map(y=>`<button data-jump-year="${e(y)}">${e(y)}</button>`).join('')}</nav><div class="mobile-year-picker"><label for="publication-year">Year</label><select id="publication-year" aria-label="Publication year">${years.map(y=>`<option value="${e(y)}">${e(y)}</option>`).join('')}</select></div><a class="inline-link" href="${e(D.scholar)}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div>`;
     const categories=[
-      ['journals','Journal Articles','#/publications',D.publications.length],
-      ['conference','Conference Papers','#/publications?type=conference',conferencePapers.length],
-      ['patents','Patents','#/publications?type=patents',D.patents.length]
+      ['journals','journalArticles','Journal Articles','#/publications',D.publications.length],
+      ['conference','conferencePapers','Conference Papers','#/publications?type=conference',conferencePapers.length],
+      ['patents','patents','Patents','#/publications?type=patents',D.patents.length]
     ];
-    const tabs=categories.map(([category,label,href,count])=>`<a href="${href}" ${state.pubType===category?'aria-current="page"':''}>${label} <span>${count}</span></a>`).join('');
-    return `${pageHeading('Publications','PAPERS & PATENTS','')}<section class="content-section"><div class="container"><nav class="publication-tabs" aria-label="Publication categories">${tabs}</nav>${patents?`<div class="filter-bar" id="patent-filters">${filterChips([{id:'all',name:'All Patents'},{id:'International',name:'International'},{id:'Domestic',name:'Domestic'}],state.patentScope,'data-patent-filter')}</div>`:yearNavigation}<div class="results-meta"><span id="paper-count" role="status" aria-live="polite"></span></div><div id="publication-results"></div></div></section>`;
+    const tabs=categories.map(([category,key,label,href,count])=>`<a href="${href}" ${state.pubType===category?'aria-current="page"':''}>${uiSpan(key,label)} <span>${count}</span></a>`).join('');
+    const patentFilters = [
+      {id:'all',name:'All Patents',copyKey:'allPatents'},
+      {id:'International',name:'International',copyKey:'internationalPatents'},
+      {id:'Domestic',name:'Domestic',copyKey:'domesticPatents'},
+    ];
+    const controls = patents ? `<div class="filter-bar" id="patent-filters" role="group" ${uiAria('patentCategories','Patent categories')}>${filterChips(patentFilters,state.patentScope,'data-patent-filter')}</div>` : yearNavigation;
+    return `${pageHeading('Publications','PAPERS & PATENTS','')}<section class="content-section"><div class="container"><nav class="publication-tabs" ${uiAria('publicationCategories','Publication categories')}>${tabs}</nav>${controls}<div class="results-meta"><span id="paper-count" role="status" aria-live="polite"></span></div><div id="publication-results"></div></div></section>`;
   }
   function updatePublications() {
     const patents=state.pubType==='patents';
@@ -203,7 +244,7 @@
       const aDate=Date.parse(a.date),bDate=Date.parse(b.date);
       return scope||(Number.isNaN(bDate)?-Infinity:bDate)-(Number.isNaN(aDate)?-Infinity:aDate)||0;
     }):currentPapers();
-    const label=patents?'patent records · October 2026 directory':state.pubType==='conference'?'international conference papers':'journal articles';
+    const label=patents?'patent records':state.pubType==='conference'?'international conference papers':'journal articles';
     document.getElementById('paper-count').textContent=`${results.length} ${label}`;
     document.getElementById('publication-results').innerHTML=patents?results.map(patentRow).join(''):[...new Set(results.map(p=>p.year))].sort((a,b)=>Number(b)-Number(a)).map(y=>`<section class="publication-year-group" aria-labelledby="year-${e(y)}"><h2 id="year-${e(y)}" tabindex="-1">${e(y)}</h2>${results.filter(p=>p.year===y).map(p=>publicationRow(p,true)).join('')}</section>`).join('');
   }
@@ -225,22 +266,49 @@
   function memberEmail(p) {return p.email?`<a class="member-email" href="mailto:${e(p.email)}">${e(p.email)}</a>`:'';}
   function professorFeature(p) {return `<div class="professor-feature">${portrait()}<div><span class="eyebrow">Professor</span><h2><a href="#/team/${e(p.id)}">${e(p.name)}</a></h2><div class="professor-sub">Professor · School of Electrical and Electronic Engineering, Yonsei University</div>${memberEmail(p)}${p.topics?`<p>${e(p.topics)}</p>`:""}<h3 class="interests-heading">Research Interests</h3><ul class="professor-interests" lang="en">${p.interests.map(t=>`<li>${e(t)}</li>`).join('')}</ul>${professorLinks(p)}</div></div>`;}
   function professorCredentials(p) {return `<div class="professor-credentials"><section><h3>Education</h3><ul>${p.education.map(t=>`<li>${e(t)}</li>`).join('')}</ul></section><section><h3>Professional Experience</h3><ul>${p.experience.map(t=>`<li>${e(t)}</li>`).join('')}</ul></section></div>`;}
+  const memberFilters = [
+    {id:'all',name:'All Members',copyKey:'allMembers'},
+    {id:'Ph.D. Student',name:'Ph.D. Students',copyKey:'phdStudents'},
+    {id:'M.S. Student',name:'M.S. Students',copyKey:'msStudents'},
+    {id:'Ph.D. Alumni',name:'Ph.D. Alumni',copyKey:'phdAlumni'},
+    {id:'M.S. Alumni',name:'M.S. Alumni',copyKey:'msAlumni'},
+    {id:'Visiting Researcher',name:'Visiting Researchers',copyKey:'visitingResearchers'},
+  ];
   function peoplePage(query) {
     if(['professor','current-members','alumni','visiting-researchers'].includes(query.get('section')))state.people='all';
-    const jumpNavigation=`<nav class="team-navigation" aria-label="Team sections">${[['professor','Professor'],['current-members','Current Members'],['alumni','Alumni'],['visiting-researchers','Visitors']].map(([id,label])=>`<a href="#/team?section=${id}" data-scroll-target="${id}">${label}</a>`).join('')}</nav>`;
-    return `${pageHeading('Team','PROFESSOR & MEMBERS','')}<section class="content-section"><div class="container">${jumpNavigation}<section id="professor" class="jump-target" tabindex="-1">${professorFeature(D.people[0])}${professorCredentials(D.people[0])}</section><div class="filter-bar" id="people-filters" role="group" aria-label="Member categories">${filterChips([{id:'all',name:'All Members'},{id:'Ph.D. Student',name:'Ph.D. Students'},{id:'M.S. Student',name:'M.S. Students'},{id:'Ph.D. Alumni',name:'Ph.D. Alumni'},{id:'M.S. Alumni',name:'M.S. Alumni'},{id:'Visiting Researcher',name:'Visiting Researchers'}],state.people,'data-person-filter')}</div><p class="results-meta" id="people-count" role="status" aria-live="polite"></p><div id="people-results">${filteredPeople()}</div></div></section>`;
+    const sections = [['professor','professor','Professor'],['current-members','currentMembers','Current Members'],['alumni','alumni','Alumni'],['visiting-researchers','visitingResearchers','Visitors']];
+    const jumpNavigation = `<nav class="team-navigation" ${uiAria('teamNavigation','Team sections')}>${sections.map(([id,key,label])=>`<a href="#/team?section=${id}" data-scroll-target="${id}">${uiSpan(key,label)}</a>`).join('')}</nav>`;
+    return `${pageHeading('Team','PROFESSOR & MEMBERS','')}<section class="content-section"><div class="container">${jumpNavigation}<section id="professor" class="jump-target" tabindex="-1">${professorFeature(D.people[0])}${professorCredentials(D.people[0])}</section><div class="filter-bar" id="people-filters" role="group" ${uiAria('memberCategories','Member categories')}>${filterChips(memberFilters,state.people,'data-person-filter')}</div><p class="results-meta" id="people-count" role="status" aria-live="polite"></p><div id="people-results">${filteredPeople()}</div></div></section>`;
   }
-  function memberRows(members,visiting=false) {return `<ul class="member-list">${members.map(p=>`<li><div class="member-identity"><span class="member-name" lang="${langFor(p.name)}">${e(p.name)}</span>${visiting?'':memberEmail(p)}</div><span class="member-degree">${e(visiting?p.visitingAffiliation:p.role)}${visiting&&p.note?`<small class="visiting-note" lang="${langFor(p.note)}">${e(p.note)}</small>`:""}</span><p lang="${langFor(p.topics)}">${e(p.topics||'—')}</p></li>`).join('')}</ul>`;}
+  function memberRows(members,visiting=false) {return `<ul class="member-list">${members.map(p=>`<li><div class="member-identity"><span class="member-name" lang="${langFor(p.name)}">${e(p.name)}</span>${visiting?'':memberEmail(p)}</div><span class="member-degree">${visiting ? e(p.visitingAffiliation) : uiSpan(p.role==='Ph.D. Student'?'phdStudents':'msStudents',p.role)}${visiting&&p.note?`<small class="visiting-note" lang="${langFor(p.note)}">${e(p.note)}</small>`:""}</span><p lang="${langFor(p.topics)}">${e(p.topics||'—')}</p></li>`).join('')}</ul>`;}
   function graduationKey(p) {const match=/^(\d{4})(?:[.\/-](\d{1,2}))?/.exec(p.graduationDate||'');return match?Number(match[1])*12+Number(match[2]||0):-Infinity;}
   function alumniTable(members,degree) {
     const hint='alumni-hint-'+(degree==='Ph.D.'?'phd':'ms');
-    return `<section class="alumni-degree" data-degree="${e(degree)}"><h3>${e(degree)} Alumni <span>${members.length}</span></h3><p class="scroll-hint" id="${hint}">Scroll horizontally to view all columns. ${icon('arrow')}</p><div class="alumni-scroll" role="region" aria-label="${e(degree)} Alumni" aria-describedby="${hint}" tabindex="0"><table class="alumni-table"><thead><tr><th scope="col">Name</th><th scope="col">Degree</th><th scope="col">Graduation ↓</th><th scope="col">Affiliation (recorded)</th></tr></thead><tbody>${members.map(p=>`<tr><th scope="row"><span class="member-name" lang="${langFor(p.name)}">${e(p.name)}</span></th><td>${e(p.degree)}</td><td>${e(p.graduationDate||'—')}</td><td lang="${langFor(p.affiliation)}">${e(p.affiliation||'—')}</td></tr>`).join('')}</tbody></table></div></section>`;
+    const group = memberFilters.find(filter => filter.id === degree+' Alumni');
+    const columns = [['memberName','Name'],['degree','Degree'],['graduation','Graduation ↓'],['affiliation','Affiliation (recorded)']];
+    return `<section class="alumni-degree" data-degree="${e(degree)}">
+      <h3>${uiSpan(group.copyKey,group.name)} <span>${members.length}</span></h3>
+      <p class="scroll-hint" id="${hint}">${uiSpan('alumniScroll','Scroll horizontally to view all columns.')} ${icon('arrow')}</p>
+      <div class="alumni-scroll" role="region" ${uiAria(group.copyKey,group.name)} aria-describedby="${hint}" tabindex="0">
+        <table class="alumni-table">
+          <thead><tr>${columns.map(([key,label])=>`<th scope="col">${uiSpan(key,label)}</th>`).join('')}</tr></thead>
+          <tbody>${members.map(p=>`<tr><th scope="row"><span class="member-name" lang="${langFor(p.name)}">${e(p.name)}</span></th><td>${e(p.degree)}</td><td>${e(p.graduationDate||'—')}</td><td lang="${langFor(p.affiliation)}">${e(p.affiliation||'—')}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </section>`;
   }
   function filteredPeople() {
     const students=[...(D.currentPhdStudents||D.people.filter(p=>p.role==='Ph.D. Student')),...D.people.filter(p=>p.role==='M.S. Student')].filter(p=>state.people==='all'||p.role===state.people);
     const visitors=D.people.filter(p=>p.role==='Visiting Researcher');
     const alumni=['Ph.D.','M.S.'].filter(degree=>state.people==='all'||state.people===degree+' Alumni').map(degree=>alumniTable(D.people.filter(p=>p.role==='Alumni'&&p.degree===degree).sort((a,b)=>graduationKey(b)-graduationKey(a)),degree)).join('');
-    return (students.length?`<section class="member-section jump-target" id="current-members" tabindex="-1"><h2>Current Members</h2>${['Ph.D. Student','M.S. Student'].map(role=>{const members=students.filter(p=>p.role===role);return members.length?`<h3 class="member-group-title">${role==='Ph.D. Student'?'Ph.D. Students':'M.S. Students'} <span>${members.length}</span></h3>${memberRows(members)}`:'';}).join('')}</section>`:'')+(alumni?`<section class="member-section jump-target" id="alumni" tabindex="-1"><h2>Alumni</h2><p class="content-reference">Affiliations from the October 2026 directory.</p>${alumni}</section>`:'')+(['all','Visiting Researcher'].includes(state.people)?`<section class="member-section jump-target" id="visiting-researchers" tabindex="-1"><h2>Visiting Researchers</h2><p class="directory-date">Affiliations refer to the period of the visit.</p>${memberRows(visitors,true)}</section>`:'');
+    const studentGroups = memberFilters.slice(1,3).map(group => {
+      const members = students.filter(p=>p.role===group.id);
+      return members.length ? `<h3 class="member-group-title">${uiSpan(group.copyKey,group.name)} <span>${members.length}</span></h3>${memberRows(members)}` : '';
+    }).join('');
+    const present = studentGroups ? `<section class="member-section jump-target" id="current-members" tabindex="-1"><h2>${uiSpan('currentMembers','Current Members')}</h2>${studentGroups}</section>` : '';
+    const former = alumni ? `<section class="member-section jump-target" id="alumni" tabindex="-1"><h2>${uiSpan('alumni','Alumni')}</h2>${alumni}</section>` : '';
+    const visiting = ['all','Visiting Researcher'].includes(state.people) ? `<section class="member-section jump-target" id="visiting-researchers" tabindex="-1"><h2>${uiSpan('visitingResearchers','Visiting Researchers')}</h2>${memberRows(visitors,true)}</section>` : '';
+    return present + former + visiting;
   }
   function personDetail(id) {
     const p=D.people.find(x=>x.id===id);if(!p)return notFound();
@@ -321,9 +389,6 @@
   }
   function notFound() {return `${pageHeading('Page not found','PAGE NOT FOUND','Please check the address or return to the home page.')}<section class="content-section"><div class="container"><a class="button" href="#/">Back to Home ${icon('arrow')}</a></div></section>`;}
   function langFor(value) {return /[가-힣]/.test(String(value||''))?'ko':'en';}
-  function displayDate(value) {
-    return new Intl.DateTimeFormat('en',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
-  }
   function focusSection(id) {
     const target=document.getElementById(id);
     if(!target||!target.classList.contains('jump-target'))return;
@@ -348,7 +413,10 @@
   }
   function updatePeopleStatus() {
     const status=document.getElementById('people-count');
-    if(status)status.textContent=document.querySelectorAll('#people-results .member-list>li,#people-results tbody tr').length+' members shown';
+    if (!status) return;
+    const count = document.querySelectorAll('#people-results .member-list>li,#people-results tbody tr').length;
+    status.lang = siteLanguage;
+    status.textContent = siteLanguage === 'ko' ? '구성원 '+count+'명 표시' : count+' members shown';
   }
   function updateBackToTop() {document.getElementById('back-to-top').hidden=window.scrollY<900;}
   function closeMenu(){document.getElementById('mobile-nav').hidden=true;document.getElementById('menu-toggle').setAttribute('aria-expanded','false');document.getElementById('menu-toggle').setAttribute('aria-label','Open Menu');}
@@ -371,6 +439,7 @@
     else{html=notFound();title='Page not found';}
     if(document.getElementById('video-dialog').open)closeVideo();
     main.innerHTML=`<div class="fade-in">${html}</div>`;
+    refreshInterfaceCopy();
     document.title=title+' | Yonsei University';
     document.querySelectorAll('[data-nav]').forEach(link=>{
       const current=link.dataset.nav===section;

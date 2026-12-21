@@ -589,6 +589,14 @@ body {
   word-break:keep-all;
   text-wrap:pretty
 }
+[data-ui-copy][lang="ko"] {
+  word-break:keep-all
+}
+:is(.project-section>h2,.alumni-degree>h3,.member-group-title,.publication-tabs a)>[data-ui-copy] {
+  margin:0;
+  font:inherit;
+  color:inherit
+}
 .inquiry-address,.contact-address {
   text-decoration:underline;
   text-underline-offset:5px;
